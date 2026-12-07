@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibrah K — Software Developer &amp; Cyber Security Specialist</title>
+<meta name="description" content="Portfolio of Ibrah K: software developer and cyber security specialist. Secure software engineering, penetration testing, incident response, DevSecOps and security training.">
+<meta name="author" content="Ibrah K">
+<meta name="theme-color" content="#0a0f1e">
+<meta property="og:title" content="Ibrah K — Software Developer &amp; Cyber Security Specialist">
+<meta property="og:description" content="I build software that survives contact with the real internet — and I break software so attackers can't.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ibrahk.dev">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1e'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EIK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ibrah K","jobTitle":"Software Developer & Cyber Security Specialist","knowsAbout":["Software Development","Penetration Testing","Incident Response","DevSecOps","Secure Code Review"],"url":"https://ibrahk.dev"}
+</script>
+<style>
+/* ============ 0. RESET & TOKENS ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font-head:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --nav-h:64px; --radius:14px; --radius-sm:10px;
+  --wrap:min(1150px,92vw);
+  --accent:#22d3ee; --accent2:#818cf8; --accent3:#34d399;
+  --bg:#070b16; --bg2:#0a0f1e; --card:#0e1526; --card2:#111a30;
+  --line:#1e2a44; --text:#dbe4f5; --muted:#8fa1c0; --chip:#152238;
+  --gold:#fbbf24; --danger:#f87171; --shadow:0 18px 50px -20px rgba(0,0,0,.65);
+  --glow:0 0 42px -6px rgba(34,211,238,.35);
+  --grad:linear-gradient(135deg,#22d3ee,#818cf8 55%,#e879f9);
+  --bg-grid:rgba(148,163,184,.05);
+}
+[data-theme="light"]{
+  --bg:#f4f6fb; --bg2:#ffffff; --card:#ffffff; --card2:#f2f5fb;
+  --line:#dbe2ef; --text:#101a2e; --muted:#5a6a85; --chip:#e8edf6;
+  --shadow:0 16px 40px -22px rgba(15,23,42,.25);
+  --glow:0 0 42px -8px rgba(34,150,200,.25);
+  --bg-grid:rgba(15,23,42,.05);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);background:var(--bg);color:var(--text);
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 480px at 85% -5%,rgba(129,140,248,.09),transparent 60%),
+    radial-gradient(700px 420px at -10% 30%,rgba(34,211,238,.07),transparent 55%);
+  background-attachment:fixed;
+}
+body::before{ /* subtle grid */
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+::selection{background:rgba(34,211,238,.35)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+.mono{font-family:var(--font-mono)}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#04222b;padding:10px 16px;z-index:200;border-radius:0 0 8px 0;font-weight:600}
+.skip-link:focus{left:0}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:120;transition:width .1s linear}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* ============ 1. NAV ============ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding-inline:clamp(16px,4vw,40px);
+  background:color-mix(in srgb,var(--bg2) 82%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  transition:box-shadow .3s}
+#nav.scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;font-size:1.05rem;color:var(--text);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#04222b;font-family:var(--font-mono);font-weight:700;font-size:.8rem;box-shadow:var(--glow)}
+.brand .tld{color:var(--muted);font-weight:400}
+.nav-links{display:flex;gap:4px;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:8px;transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--chip);text-decoration:none}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;transition:.25s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+#theme-toggle .sun{display:none}
+[data-theme="dark"] #theme-toggle .moon{display:none}
+[data-theme="dark"] #theme-toggle .sun{display:block}
+[data-theme="light"] #theme-toggle .moon{display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;font-weight:600;font-size:.9rem;border:1px solid transparent;transition:.25s;cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--grad);color:#051018;box-shadow:var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 52px -4px rgba(34,211,238,.5);text-decoration:none}
+.btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+#menu-btn{display:none}
+
+/* ============ 2. HERO ============ */
+#hero{min-height:100svh;display:grid;place-items:center;position:relative;padding:calc(var(--nav-h) + 40px) 0 60px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center;width:var(--wrap);margin-inline:auto}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.78rem;color:var(--muted);font-weight:500}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1.hero-title{font-family:var(--font-head);font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;font-weight:700;margin:22px 0 16px;letter-spacing:-.02em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role-line{font-family:var(--font-mono);font-size:clamp(.95rem,2.4vw,1.25rem);min-height:1.9em;margin-bottom:18px}
+.role-line .cursor{display:inline-block;width:.55em;height:1.15em;vertical-align:-.18em;background:var(--accent);animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hero-sub{color:var(--muted);max-width:560px;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:.85rem}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta b{color:var(--text);font-weight:600}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.75rem;display:grid;justify-items:center;gap:6px;animation:float 2.6s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-50%,-9px)}}
+.scroll-hint .arrow{width:1px;height:26px;background:linear-gradient(var(--accent),transparent)}
+
+/* terminal */
+.terminal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow),var(--glow);overflow:hidden;font-family:var(--font-mono);font-size:.8rem;min-width:0}
+.term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.term-dot{width:11px;height:11px;border-radius:50%}
+.term-dot.r{background:#ff5f57}.term-dot.y{background:#febc2e}.term-dot.g{background:#28c840}
+.term-title{margin-inline:auto;color:var(--muted);font-size:.72rem}
+.term-body{padding:16px 18px;line-height:1.75;min-height:295px;white-space:pre-wrap;word-break:break-word}
+.term-body .p{color:var(--accent3)} .term-body .c{color:var(--muted)}
+.term-body .cmd{color:var(--text);font-weight:600} .term-body .ok{color:var(--accent)}
+.term-body .warn{color:var(--gold)} .term-body .crit{color:var(--danger)}
+.term-body .cursor{display:inline-block;width:8px;height:15px;vertical-align:-2px;background:var(--accent);animation:blink 1s steps(1) infinite}
+
+/* avatar card */
+.avatar-ring{position:relative;width:104px;height:104px;border-radius:28px;padding:3px;background:var(--grad);animation:spin-slow 14s linear infinite;flex:0 0 auto}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.avatar-ring img,.avatar-ring .ph{width:100%;height:100%;border-radius:26px;object-fit:cover;background:var(--card2);display:grid;place-items:center;font-family:var(--font-head);font-weight:700;font-size:1.7rem;color:var(--accent);animation:spin-slow 14s linear infinite reverse}
+.stat-chips{display:flex;flex-wrap:wrap;gap:10px}
+.stat-chip{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;min-width:96px}
+.stat-chip b{display:block;font-family:var(--font-head);font-size:1.3rem;color:var(--accent)}
+.stat-chip small{color:var(--muted);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* ============ 3. COMMON SECTION SCAFFOLD ============ */
+section{padding:clamp(64px,9vw,110px) 0;position:relative;overflow-x:clip}
+#hero{overflow-x:clip}
+.sec-head{max-width:640px;margin-bottom:clamp(30px,4vw,52px)}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-num{font-family:var(--font-mono);color:var(--accent);font-size:.75rem;letter-spacing:.16em}
+.sec-title{font-family:var(--font-head);font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;letter-spacing:-.02em;margin:10px 0 12px}
+.sec-sub{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ============ 4. ABOUT / BIODATA ============ */
+.about-grid{display:grid;grid-template-columns:1fr 340px;gap:clamp(24px,4vw,48px);align-items:start}
+.bio-lead{font-size:1.08rem;font-family:var(--font-head);font-weight:500;margin-bottom:18px}
+.bio-lead .hl{color:var(--accent)}
+.bio p{color:var(--muted);margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+.tag{font-size:.74rem;font-family:var(--font-mono);padding:5px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--muted)}
+.info-list{list-style:none;margin-top:22px;border-top:1px dashed var(--line)}
+.info-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px dashed var(--line);font-size:.9rem}
+.info-list .k{color:var(--muted)}
+.info-list .v{font-weight:600;text-align:right}
+.info-list .v a{font-weight:600}
+.hobbies{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hobby{display:inline-flex;gap:7px;align-items:center;font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--card)}
+.side-card{padding:24px;position:sticky;top:calc(var(--nav-h) + 20px)}
+.side-card h3{font-family:var(--font-head);margin-bottom:14px;font-size:1.05rem}
+.lg-list{list-style:none;font-size:.85rem}
+.lg-list li{display:flex;gap:10px;padding:7px 0;color:var(--muted);align-items:flex-start}
+.lg-list .dot{color:var(--accent);flex:0 0 auto}
+.side-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.side-stat{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:var(--card2)}
+.side-stat b{display:block;font-family:var(--font-head);font-size:1.25rem;color:var(--accent)}
+.side-stat small{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}
+.lang-bar{margin-top:8px}
+.lang-bar .lbl{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-bottom:4px}
+.lang-bar .track{height:6px;border-radius:99px;background:var(--chip);overflow:hidden}
+.lang-bar .fill{height:100%;border-radius:99px;background:var(--grad);width:0;transition:width 1.2s ease}
+
+/* ============ 5. SKILLS ============ */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.skill-card{padding:22px}
+.skill-card h3{font-family:var(--font-head);font-size:1rem;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.skill-card h3 .ico{width:34px;height:34px;border-radius:9px;background:var(--chip);display:grid;place-items:center;font-size:1rem;flex:0 0 auto}
+.skill{margin-bottom:14px}
+.skill .row{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:6px}
+.skill .row b{font-weight:600}
+.skill .row span{color:var(--muted);font-family:var(--font-mono);font-size:.72rem}
+.track{height:7px;border-radius:99px;background:var(--chip);overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:99px;background:var(--grad);width:0;transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
+.marquee{margin-top:46px;border-block:1px solid var(--line);padding:16px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scrollx 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.marquee-item{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.82rem;color:var(--muted);white-space:nowrap}
+.marquee-item .bx{color:var(--accent)}
+
+/* ============ 6. SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.service{padding:26px;position:relative;overflow:hidden}
+.service::after{content:"";position:absolute;inset:auto -30% -55% auto;width:200px;height:200px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%);opacity:0;transition:.4s}
+.service:hover::after{opacity:1}
+.service .num{font-family:var(--font-mono);color:var(--accent);font-size:.72rem;letter-spacing:.14em}
+.service h3{font-family:var(--font-head);font-size:1.06rem;margin:10px 0 10px}
+.service p{color:var(--muted);font-size:.88rem}
+.service .feat{list-style:none;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.service .feat li{padding:4px 0;display:flex;gap:8px;align-items:center}
+.service .feat .tick{color:var(--accent3);flex:0 0 auto}
+
+/* ============ 7. TIMELINE (experience/education) ============ */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2),transparent)}
+.tl-item{position:relative;margin-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 12px rgba(34,211,238,.55)}
+.tl-card{padding:20px 22px}
+.tl-card header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.tl-card h3{font-family:var(--font-head);font-size:1.02rem}
+.tl-card .org{color:var(--accent);font-weight:600;font-size:.9rem}
+.tl-card .when{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+.tl-card p{color:var(--muted);font-size:.87rem;margin-bottom:10px}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px}
+.pill{font-size:.7rem;font-family:var(--font-mono);padding:4px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--muted)}
+.tl-badge{position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 12px rgba(34,211,238,.55)}
+
+/* ============ 8. PROJECTS ============ */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filter-btn{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.8rem;font-weight:600;transition:.25s}
+.filter-btn:hover{color:var(--text);border-color:var(--accent)}
+.filter-btn.active{background:var(--grad);color:#051018;border-color:transparent;box-shadow:var(--glow)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.proj{display:flex;flex-direction:column;overflow:hidden;cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0;transition:transform .3s,box-shadow .3s,border-color .3s}
+.proj:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.proj.hide{display:none}
+.proj .vis{height:150px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--card2),var(--chip));border-bottom:1px solid var(--line)}
+.proj .vis .big{font-size:2rem;font-family:var(--font-mono);opacity:.9}
+.proj .vis .layer{position:absolute;inset:0;background:radial-gradient(400px 160px at 70% -20%,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
+.proj .badge{position:absolute;top:12px;right:12px;font-size:.66rem;font-family:var(--font-mono);padding:4px 9px;border-radius:999px;background:rgba(7,11,22,.72);border:1px solid var(--line);color:var(--accent);backdrop-filter:blur(6px)}
+.proj .body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.proj h3{font-family:var(--font-head);font-size:1.02rem;margin-bottom:8px}
+.proj p{color:var(--muted);font-size:.84rem;flex:1}
+.proj .tech{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.proj .tech span{font-size:.66rem;font-family:var(--font-mono);padding:3px 8px;border-radius:6px;background:var(--chip);color:var(--muted);border:1px solid var(--line)}
+.proj .more{font-size:.78rem;font-weight:600;color:var(--accent);display:inline-flex;gap:6px;align-items:center}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .backdrop{position:absolute;inset:0;background:rgba(3,6,14,.78);backdrop-filter:blur(6px)}
+.modal .panel{position:relative;width:min(760px,100%);max-height:86vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,4vw,36px);animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.modal .close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center}
+.modal .close:hover{color:var(--danger);border-color:var(--danger)}
+.modal h3{font-family:var(--font-head);font-size:clamp(1.2rem,3vw,1.55rem);margin-bottom:6px;padding-right:44px}
+.modal .meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.modal h4{font-family:var(--font-head);font-size:.95rem;margin:22px 0 8px;color:var(--accent)}
+.modal ul{padding-left:20px;color:var(--muted);font-size:.9rem}
+.modal ul li{margin-bottom:6px}
+.modal .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* ============ 9. TESTIMONIALS ============ */
+.slider{position:relative;overflow:hidden}
+.slides{display:flex;transition:transform .55s cubic-bezier(.25,.8,.3,1)}
+.slide{flex:0 0 100%;padding:6px}
+.quote{padding:clamp(24px,4vw,40px);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);position:relative}
+.quote::before{content:"“";position:absolute;top:2px;left:18px;font-family:var(--font-head);font-size:4.5rem;color:color-mix(in srgb,var(--accent) 30%,transparent);line-height:1}
+.quote p{font-size:clamp(.95rem,2.4vw,1.12rem);position:relative;font-family:var(--font-head);font-weight:500}
+.who{display:flex;align-items:center;gap:14px;margin-top:22px}
+.who .av{width:46px;height:46px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#051018;font-weight:700;font-family:var(--font-head);flex:0 0 auto}
+.who b{display:block;font-size:.9rem}
+.who small{color:var(--muted);font-size:.76rem}
+.slider-nav{display:flex;justify-content:center;gap:10px;margin-top:24px;align-items:center}
+.slider-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;transition:.25s}
+.slider-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dots{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--chip);border:1px solid var(--line);padding:0;transition:.25s}
+.dot.active{background:var(--accent);box-shadow:0 0 10px rgba(34,211,238,.6)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.85rem;margin-bottom:12px}
+
+/* ============ 10. BLOG ============ */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.post{padding:22px;display:flex;flex-direction:column;gap:10px}
+.post .cat{font-size:.68rem;font-family:var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+.post h3{font-family:var(--font-head);font-size:1.02rem;line-height:1.35}
+.post p{color:var(--muted);font-size:.85rem;flex:1}
+.post .meta{display:flex;gap:14px;font-size:.74rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
+.post .meta span{display:inline-flex;gap:6px;align-items:center}
+
+/* ============ 11. FAQ ============ */
+.faq-list{max-width:760px;margin-inline:auto}
+.faq{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--card);margin-bottom:12px;overflow:hidden}
+.faq .q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px;background:none;border:0;color:var(--text);font-weight:600;font-size:.93rem;text-align:left;font-family:var(--font-body)}
+.faq .q .chev{transition:transform .3s;color:var(--accent);flex:0 0 auto}
+.faq.open .q .chev{transform:rotate(180deg)}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted);font-size:.88rem}
+.faq .a div{padding:0 20px 18px}
+.faq.open .a{max-height:340px}
+.faq .q:hover{color:var(--accent)}
+
+/* ============ 12. CONTACT + FOOTER ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,4vw,44px);align-items:start}
+.c-info{padding:26px}
+.c-info h3{font-family:var(--font-head);font-size:1.1rem;margin-bottom:12px}
+.c-rows{list-style:none;margin:18px 0}
+.c-rows li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.c-rows .ico{width:36px;height:36px;border-radius:10px;background:var(--chip);display:grid;place-items:center;color:var(--accent);flex:0 0 auto}
+.c-rows small{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}
+.c-rows b,.c-rows a{font-weight:600;color:var(--text)}
+.c-social{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+form.cform{padding:26px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgroup{margin-bottom:16px}
+label{display:block;font-size:.78rem;font-weight:600;margin-bottom:7px;color:var(--muted);letter-spacing:.04em}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:.9rem;transition:border-color .25s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+textarea{resize:vertical;min-height:120px}
+.err{color:var(--danger);font-size:.72rem;margin-top:5px;display:none}
+.fgroup.bad .err{display:block}
+.fgroup.bad input,.fgroup.bad textarea{border-color:var(--danger)}
+.form-note{font-size:.72rem;color:var(--muted);margin-top:12px}
+#footer{border-top:1px solid var(--line);background:var(--bg2);padding:40px 0 28px;font-size:.84rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;margin-bottom:30px}
+.f-grid h4{font-family:var(--font-head);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:12px}
+.f-grid ul{list-style:none}
+.f-grid li{margin-bottom:7px}
+.f-grid a,.f-grid p{color:var(--muted)}
+.f-grid a:hover{color:var(--accent)}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:20px;color:var(--muted);font-size:.78rem}
+.to-top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:12px;background:var(--grad);color:#051018;border:0;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:var(--glow)}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* toast */
+.toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:180;display:grid;gap:10px;width:min(420px,92vw)}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);animation:pop .35s ease;font-size:.85rem}
+.toast .t-ico{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700}
+.toast.ok .t-ico{background:var(--accent3);color:#04241a}
+.toast.warn .t-ico{background:var(--gold);color:#332200}
+.toast b{display:block;font-size:.86rem}
+.toast small{color:var(--muted);font-size:.76rem}
+
+/* ============ 13. RESPONSIVE ============ */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .terminal{order:2}
+  .about-grid{grid-template-columns:1fr}
+  .side-card{position:static}
+  .contact-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg2);border-bottom:1px solid var(--line);padding:12px 18px 18px;gap:6px;display:none;box-shadow:0 24px 40px -20px rgba(0,0,0,.6)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px;font-size:.95rem}
+  #menu-btn{display:grid}
+  .nav-cta .btn{display:none}
+  .frow{grid-template-columns:1fr}
+  .tl-card header{flex-direction:column}
+  .hero-actions .btn{flex:1;justify-content:center}
+}
+@media (max-width:480px){
+  .stat-chip{min-width:84px}
+  .marquee-item{font-size:.74rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  #nav,.to-top,.wa-fab,.scroll-progress,.toasts,.scroll-hint{display:none !important}
+  body{background:#fff;color:#000}
+}
+
+/* ============ 14. LIFE / OFF DUTY ============ */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.photo-tile{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:var(--radius-sm);border:1px solid var(--line);overflow:hidden;cursor:pointer;padding:0;background:var(--card2);text-align:left;transition:transform .3s,box-shadow .3s,border-color .3s}
+.photo-tile:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.photo-tile.hide{display:none}
+.photo-tile .media{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem}
+.photo-tile img{width:100%;height:100%;object-fit:cover}
+.photo-tile .scrim{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(3,6,14,.86));color:#fff}
+.photo-tile .scrim b{display:block;font-size:.82rem;font-family:var(--font-head)}
+.photo-tile .scrim small{font-size:.68rem;color:rgba(255,255,255,.72);font-family:var(--font-mono)}
+.photo-tile .cat-tab{position:absolute;top:10px;left:10px;font-size:.62rem;font-family:var(--font-mono);padding:4px 8px;border-radius:999px;background:rgba(7,11,22,.72);border:1px solid rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.gal-note{margin-top:18px;font-size:.76rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px;line-height:1.6}
+.fun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.fun-card{padding:18px 20px}
+.fun-card .log-head{display:flex;justify-content:space-between;font-size:.7rem;color:var(--accent);font-family:var(--font-mono);margin-bottom:10px}
+.fun-card .log-head time{color:var(--muted)}
+.fun-card p{font-size:.88rem}
+.lb{z-index:160}
+.lb .panel{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.lb .close{background:rgba(7,11,22,.6);border-color:rgba(255,255,255,.22);color:#fff;z-index:2}
+.lb-media{width:100%;aspect-ratio:16/9;display:grid;place-items:center;font-size:clamp(3rem,10vw,5.5rem);background:var(--card2)}
+.lb-media img{width:100%;height:100%;object-fit:cover}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}
+.lb-bar .t{min-width:0;flex:1}
+.lb-bar b{font-family:var(--font-head);font-size:.98rem;display:block}
+.lb-bar small{display:block;color:var(--muted);font-size:.78rem;line-height:1.55}
+.lb-count{font-family:var(--font-mono);color:var(--muted);font-size:.75rem;white-space:nowrap}
+.lb-nav{display:flex;gap:8px}
+
+/* ============ 15. ABOUT EXTRAS ============ */
+.story-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.story p{color:var(--muted);margin-bottom:14px;font-size:.92rem}
+.pull-quote{margin:6px 0 0;padding:16px 20px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-family:var(--font-head);font-size:1.08rem;font-weight:500}
+.pull-quote small{display:block;margin-top:8px;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);font-weight:400}
+.now-panel h3{font-family:var(--font-head);font-size:1.05rem;margin-bottom:8px}
+.now-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.now-row:last-child{border-bottom:0;padding-bottom:2px}
+.now-row .emo{font-size:1.15rem;line-height:1.4}
+.now-row b{display:block;font-size:.8rem;font-family:var(--font-head)}
+.now-row p{font-size:.8rem;color:var(--muted);margin:2px 0 0;line-height:1.55}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.value-card{padding:20px}
+.value-card .ico{font-size:1.5rem}
+.value-card h3{font-family:var(--font-head);font-size:.98rem;margin:10px 0 8px}
+.value-card p{font-size:.85rem;color:var(--muted)}
+.story-card{padding:24px}
+.story-card p{color:var(--muted);font-size:.92rem;margin-bottom:6px}
+.xlink{margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){.story-cols{grid-template-columns:1fr}}
+
+/* ============ 16. WHATSAPP FAB + CONTACT CHANNELS + VIDEOS ============ */
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:70;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .25s,box-shadow .25s}
+.wa-fab:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 14px 32px rgba(37,211,102,.55)}
+.wa-fab svg{width:30px;height:30px}
+.to-top{bottom:86px}
+.send-alt{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.send-alt .btn{flex:1;justify-content:center;min-width:150px}
+@media (max-width:520px){.send-alt{flex-direction:column}}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.vid-card{text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s}
+.vid-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.vid-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vid-media{aspect-ratio:16/9;background:var(--card2);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.vid-media video,.vid-media img{width:100%;height:100%;object-fit:cover;display:block}
+.vid-ph{font-size:3rem;opacity:.75}
+.vid-body{padding:16px 18px 18px}
+.vtag{font-family:var(--font-mono);font-size:.68rem;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;display:inline-block}
+.vid-body h3{font-family:var(--font-head);font-size:.98rem;margin:10px 0 6px;line-height:1.35}
+.vid-body p{font-size:.82rem;color:var(--muted)}
+.vid-file{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vid-file .chip{border:1px dashed var(--line);border-radius:6px;padding:2px 8px;font-size:.68rem;color:var(--muted)}
+.vid-file .act{font-size:.7rem;color:var(--accent)}
+.vm-panel{width:min(880px,100%)}
+.vm-media{margin-top:12px}
+.vm-media video,.vm-media iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius-sm);background:#000;display:block}
+.vm-hint{font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.6}
+.post{cursor:pointer}
+.post:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.read-cta{margin-top:2px;font-size:.78rem;color:var(--accent);font-family:var(--font-head)}
+.post:hover .read-cta{text-decoration:underline}
+
+/* ============ 17. COMMAND PALETTE + OWNER TOOLS ============ */
+.local-time{margin-top:14px;font-size:.72rem;color:var(--muted)}
+.photo-tile .media svg{width:44px;height:44px;opacity:.45}
+.lb-media .media svg{width:90px;height:90px;opacity:.4}
+.vid-ph{font-size:2.4rem;color:var(--muted);opacity:.55;letter-spacing:.12em}
+.palette{z-index:180}
+.palette .panel{width:min(540px,100%);padding:0;overflow:hidden}
+.pal-input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:16px 20px;border-bottom:1px solid var(--line);font-size:.95rem}
+.pal-input::placeholder{color:var(--muted)}
+.pal-list{max-height:340px;overflow-y:auto;padding:8px}
+.pal-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 14px;border:0;background:transparent;color:var(--text);border-radius:10px;cursor:pointer;font:inherit;font-size:.88rem}
+.pal-item:hover,.pal-item.sel{background:var(--chip)}
+.pal-item small{margin-left:auto;color:var(--muted);font-family:var(--font-mono);font-size:.62rem;text-transform:uppercase}
+.pal-item .k{width:28px;height:28px;border-radius:8px;background:var(--chip);display:grid;place-items:center;font-family:var(--font-mono);font-size:.68rem;color:var(--accent);flex:0 0 auto}
+.pal-empty{padding:20px;color:var(--muted);font-size:.85rem;text-align:center}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#about">Skip to content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div id="nav">
+  <a class="brand" href="#hero"><span class="logo">IK</span>ibrahk<span class="tld">.dev</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Journey</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#life">Life</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
+      <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a href="#contact" class="btn btn-primary">Hire Me</a>
+    <button class="icon-btn" id="menu-btn" aria-label="Open menu">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</div>
+
+<header id="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="kicker"><span class="pulse-dot"></span>Available for freelance &amp; consulting — Q1 2027</span>
+      <h1 class="hero-title">Hi, I'm <span class="grad-text">Ibrah&nbsp;K</span> —<br>I build software that<br>holds the line.</h1>
+      <div class="role-line mono" aria-live="polite"><span id="typed"></span><span class="cursor"></span></div>
+      <p class="hero-sub">Software developer and cyber security specialist. I spend my mornings shipping clean, well-tested code and my evenings finding out exactly how the code of others would break — then hardening it before anyone with worse intentions gets there first.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View My Work
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#contact">Let's Talk Security</a>
+      </div>
+      <div class="hero-meta">
+        <span><b class="mono" id="stat-years" data-count="7" data-suffix="+">0+</b> Years Experience</span>
+        <span><b class="mono" id="stat-projects" data-count="42" data-suffix="">0</b> Projects Delivered</span>
+        <span><b class="mono" id="stat-certs" data-count="9" data-suffix="">0</b> Certifications</span>
+        <span><b class="mono" id="stat-audits" data-count="60" data-suffix="">0</b> Security Audits</span>
+      </div>
+    </div>
+    <div class="terminal reveal on">
+      <div class="term-bar"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span class="term-title mono">ibrahk@prod: ~/intro.sh</span></div>
+      <pre class="term-body" data-terminal id="term-body" aria-label="Animated terminal introduction">
+<span class="c"># whoami</span>
+<span class="cmd">$ whoami</span> <span class="ok">ibrah_k</span>
+<span class="c">$ cat profile.txt</span>
+  role........ <span class="ok">Software Developer</span>
+  role........ <span class="warn">Cyber Security Specialist</span>
+  focus....... <span class="ok">secure-by-design engineering</span>
+  stack....... <span class="p">TS · Python · Go · Node · React</span>
+  mindset.... <span class="crit">assume breach, verify everything</span>
+<span class="c">$ ./run_mission.sh --verbose</span>
+  [ok] 1. shipping features that survive audits
+  [ok] 2. breaking systems *before* attackers do
+  [ok] 3. turning findings into hardened fixes
+<span class="cmd">$ </span><span class="cursor"></span>
+      </pre>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>scroll</span><span class="arrow"></span></div>
+</header>
+
+<main id="main">
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 01. ABOUT</span>
+      <h2 class="sec-title">The person behind the terminal</h2>
+      <p class="sec-sub">Full biodata: who I am, what I do, and what I care about when the build fails at 2 a.m.</p>
+    </div>
+    <div class="about-grid">
+      <div class="bio reveal">
+        <p class="bio-lead">I'm Ibrah K — a software developer who thinks like an attacker, and a cyber security specialist who still ships on Fridays.</p>
+        <p>My work sits at the intersection of two disciplines that most teams keep in separate rooms. On the development side, I design and build full-stack applications — APIs, dashboards, automation pipelines — with the kind of discipline that comes from knowing my code will eventually face an audit. On the security side, I run penetration tests, lead incident response, and review code specifically to answer one question: <em>how would someone abuse this?</em></p>
+        <p>That combination is deliberate. Security advice from someone who has never carried a production pager tends to be theoretical; development from someone who has never exploited their own mistakes tends to be fragile. I've done both jobs, broken both kinds of systems, and I bring the lessons from each side of the fence to the other.</p>
+        <p>I care about clean architecture, honest documentation, threat models that fit on a single page, and teams that patch what they find instead of filing it away. I dislike security theatre, unlock-any-door frameworks, and any task that begins with "temporarily".</p>
+        <div class="tags">
+          <span class="tag">Secure SDLC</span><span class="tag">OWASP Top 10</span><span class="tag">Threat Modeling</span><span class="tag">Red/Blue exercises</span><span class="tag">API Security</span><span class="tag">DevSecOps</span><span class="tag">Cryptography basics</span><span class="tag">Mentoring juniors</span>
+        </div>
+        <ul class="info-list">
+          <li><span class="k">Name</span><span class="v">Ibrah K</span></li>
+          <li><span class="k">Title</span><span class="v">Software Developer &amp; Cyber Security Specialist</span></li>
+          <li><span class="k">Experience</span><span class="v">7+ years across dev &amp; security</span></li>
+          <li><span class="k">Current focus</span><span class="v">AppSec · DevSecOps · secure products</span></li>
+          <li><span class="k">Domains</span><span class="v">FinTech · SaaS · e-commerce · gov-adjacent</span></li>
+          <li><span class="k">Working style</span><span class="v">Remote-friendly · async · docs-first</span></li>
+          <li><span class="k">Availability</span><span class="v">Freelance, consulting &amp; contract roles</span></li>
+          <li><span class="k">Based</span><span class="v">Remote-first · overlap UTC−1 … UTC+3</span></li>
+          <li><span class="k">Languages</span><span class="v">English — fluent · two more, conversationally</span></li>
+          <li><span class="k">Education</span><span class="v">B.Sc. Computer Science · Foundation Cyber Security</span></li>
+          <li><span class="k">Open source</span><span class="v">Maintainer — PhishGuard · occasional contributor</span></li>
+          <li><span class="k">Response time</span><span class="v">Usually &lt; 24 hours</span></li>
+        </ul>
+        <div class="hobbies" aria-label="Interests">
+          <span class="hobby">CTF competitions</span><span class="hobby">Mechanical keyboards</span><span class="hobby">Security research</span><span class="hobby">Specialty coffee</span><span class="hobby">Long-distance running</span><span class="hobby">Chess tactics</span>
+        </div>
+      </div>
+      <aside class="card side-card reveal">
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:18px">
+          <div class="avatar-ring"><div class="ph">IK</div></div>
+          <div><h3>Ibrah K</h3><p class="mono" style="font-size:.72rem;color:var(--muted)">builder // breaker // fixer</p></div>
+        </div>
+        <div class="side-stats">
+          <div class="side-stat"><b data-count="7">0</b><small>Years in tech</small></div>
+          <div class="side-stat"><b data-count="42">0</b><small>Projects shipped</small></div>
+          <div class="side-stat"><b data-count="60">0</b><small>Security audits</small></div>
+          <div class="side-stat"><b data-count="9">0</b><small>Certifications</small></div>
+        </div>
+        <ul class="lg-list" style="margin-top:18px">
+          <li><span class="dot">▸</span> English — fluent (professional working)</li>
+          <li><span class="dot">▸</span> Available zones: UTC-1 … UTC+3 overlap</li>
+        </ul>
+        <div class="lang-bar">
+          <div class="lbl"><span>Security work</span><span>60%</span></div>
+          <div class="track"><div class="fill" data-fill="60"></div></div>
+        </div>
+        <div class="lang-bar">
+          <div class="lbl"><span>Software engineering</span><span>40%</span></div>
+          <div class="track"><div class="fill" data-fill="40"></div></div>
+        </div>
+        <div class="lang-bar">
+          <div class="lbl"><span>Fun (CTF &amp; labs)</span><span>~15%</span></div>
+          <div class="track"><div class="fill" data-fill="15"></div></div>
+        </div>
+        <div class="stat-chips" style="margin-top:20px">
+          <div class="stat-chip"><b class="mono" data-count="2300">0</b><small>hrs hardened</small></div>
+          <div class="stat-chip"><b class="mono" data-count="99">0</b><small>% clean audits</small></div>
+          <div class="stat-chip"><b class="mono" data-count="40">0</b><small>findings triaged</small></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:clamp(44px,6vw,72px)">
+      <span class="sec-num">// 01.1 THE STORY SO FAR</span>
+      <h2 class="sec-title" style="font-size:clamp(1.3rem,3vw,1.7rem)">From one broken computer to a career</h2>
+    </div>
+    <div class="story-cols">
+      <div class="story reveal">
+        <p>The origin story is embarrassingly ordinary: I took the family computer apart at twelve because it was "running slow", and it never quite recovered. What did recover was my curiosity. Fixing that machine turned into swapping parts for classmates, which turned into writing my first scripts to automate homework, which turned into the realisation that the interesting question was never <em>"does it work?"</em> but <em>"how does it fail?"</em></p>
+        <p>Computer science gave me the engineering foundation; a cyber-security programme and years of CTFs gave me the attacker's lens. My first paid security finding came from a bug I had introduced myself months earlier — the best lesson in humility I've ever received. Since then I've built and hardened software across FinTech, SaaS and e-commerce, always keeping one foot on each side of the fence.</p>
+        <p>What drives me now is the space between building and breaking: helping teams ship fast without shipping fragile. And when the laptop closes, I'm a trail runner, a cautious hiker, a pour-over obsessive and a heavily outvoted member of my family's board-game committee — the Off-duty section below holds the photographic evidence.</p>
+        <div class="pull-quote">"Make it work. Make it safe. Make it obvious."<small>— my three-pass rule for every feature I ship</small></div>
+      </div>
+      <div class="card now-panel reveal">
+        <h3>Currently</h3>
+        <div class="now-row"><div><b>Building</b><p>Vigil v2 — anomaly scoring rewritten in TypeScript, faster dashboards.</p></div></div>
+        <div class="now-row"><div><b>Studying</b><p>Kubernetes admission control and cloud identity deep-cuts.</p></div></div>
+        <div class="now-row"><div><b>Reading</b><p>Current web-exploitation research and post-incident reports.</p></div></div>
+        <div class="now-row"><div><b>Brewing</b><p>A naturally processed Ethiopian. The morning ritual is non-negotiable.</p></div></div>
+        <div class="now-row"><div><b>Unwinding</b><p>Board games I lose graciously(ish), per the family record.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:clamp(44px,6vw,72px)">
+      <span class="sec-num">// 01.2 OPERATING PRINCIPLES</span>
+      <h2 class="sec-title" style="font-size:clamp(1.3rem,3vw,1.7rem)">The rules I ship by</h2>
+      <p class="sec-sub">Four principles that survive contact with real deadlines. They're the reason my code and my audits look the way they do.</p>
+    </div>
+    <div class="values-grid">
+      <div class="card value-card reveal"><h3>Secure by default</h3><p>The safe path should also be the easy path. If doing the right thing needs a checklist, a wiki and a good memory, people will skip it — so I build defaults that protect people who are in a hurry.</p></div>
+      <div class="card value-card reveal"><h3>Tested, or it's a rumour</h3><p>I write the test before the fix and keep the suite green. Regressions are the team's shared memory, not someone's fault — blame burns the evidence.</p></div>
+      <div class="card value-card reveal"><h3>Docs are a gift</h3><p>Every runbook, decision record and README is written for the engineer having the worst week of their year. Honest documentation is cheaper than heroic memory.</p></div>
+      <div class="card value-card reveal"><h3>Leave teams stronger</h3><p>Pairing, mentoring, lunch-and-learns. An engagement succeeded if the team can run without me — and knows exactly why each wall is where it is.</p></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:clamp(44px,6vw,72px)">
+      <span class="sec-num">// 01.3 BEYOND THE KEYBOARD</span>
+      <h2 class="sec-title" style="font-size:clamp(1.3rem,3vw,1.7rem)">Load-balancing life</h2>
+      <p class="sec-sub">The other workloads on this node — scheduled nightly, monitored continuously, occasionally crashing.</p>
+    </div>
+    <div class="card story-card reveal">
+      <p>Away from the terminal I'm powered by family noise, long slow runs and coffee arguments that never reach consensus. I collect mechanical keyboards I don't need, chess puzzles I can't solve, and funny moments my relatives will never let me forget. Work–life balance, for me, is mostly a load-balancer joke waiting to happen — but the Off-duty feed below is documented proof that I do, occasionally, log out.</p>
+      <div class="hobbies">
+        <span class="hobby">Family HQ</span><span class="hobby">Trail runs at dawn</span><span class="hobby">Cautious hikes</span><span class="hobby">Board-game committee</span><span class="hobby">Unlicensed karaoke</span><span class="hobby">6 keyboards, 2 hands</span>
+      </div>
+      <div class="xlink">
+        <a class="btn btn-ghost" href="#life">See the Off-duty feed →</a>
+        <span class="mono" style="font-size:.72rem;color:var(--muted)">evidence archived in section 08</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 02. SKILLS</span>
+      <h2 class="sec-title">Weapons of choice</h2>
+      <p class="sec-sub">Two arsenals, one operator: engineering skills that ship, and security skills that keep the shipped things standing.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="card skill-card reveal">
+        <h3>Software Engineering</h3>
+        <div class="skill"><div class="row"><b>TypeScript / JavaScript</b><span>92%</span></div><div class="track"><div class="fill" data-fill="92"></div></div></div>
+        <div class="skill"><div class="row"><b>Python</b><span>90%</span></div><div class="track"><div class="fill" data-fill="90"></div></div></div>
+        <div class="skill"><div class="row"><b>Go</b><span>78%</span></div><div class="track"><div class="fill" data-fill="78"></div></div></div>
+        <div class="skill"><div class="row"><b>React / Next.js</b><span>88%</span></div><div class="track"><div class="fill" data-fill="88"></div></div></div>
+        <div class="skill"><div class="row"><b>Node.js / Express / FastAPI</b><span>90%</span></div><div class="track"><div class="fill" data-fill="90"></div></div></div>
+        <div class="skill"><div class="row"><b>SQL / PostgreSQL / Redis</b><span>85%</span></div><div class="track"><div class="fill" data-fill="85"></div></div></div>
+      </div>
+      <div class="card skill-card reveal">
+        <h3>Security Engineering</h3>
+        <div class="skill"><div class="row"><b>Penetration Testing</b><span>91%</span></div><div class="track"><div class="fill" data-fill="91"></div></div></div>
+        <div class="skill"><div class="row"><b>OWASP Top 10 / ASVS</b><span>94%</span></div><div class="track"><div class="fill" data-fill="94"></div></div></div>
+        <div class="skill"><div class="row"><b>Threat Modeling (STRIDE)</b><span>86%</span></div><div class="track"><div class="fill" data-fill="86"></div></div></div>
+        <div class="skill"><div class="row"><b>Secure Code Review</b><span>93%</span></div><div class="track"><div class="fill" data-fill="93"></div></div></div>
+        <div class="skill"><div class="row"><b>Incident Response / Forensics</b><span>84%</span></div><div class="track"><div class="fill" data-fill="84"></div></div></div>
+        <div class="skill"><div class="row"><b>Network Security &amp; Hardening</b><span>87%</span></div><div class="track"><div class="fill" data-fill="87"></div></div></div>
+      </div>
+      <div class="card skill-card reveal">
+        <h3>Ops, Tooling &amp; Cloud</h3>
+        <div class="skill"><div class="row"><b>Docker / Compose</b><span>89%</span></div><div class="track"><div class="fill" data-fill="89"></div></div></div>
+        <div class="skill"><div class="row"><b>CI/CD — GitHub Actions / GitLab</b><span>87%</span></div><div class="track"><div class="fill" data-fill="87"></div></div></div>
+        <div class="skill"><div class="row"><b>Kubernetes basics</b><span>72%</span></div><div class="track"><div class="fill" data-fill="72"></div></div></div>
+        <div class="skill"><div class="row"><b>AWS / GCP fundamentals</b><span>80%</span></div><div class="track"><div class="fill" data-fill="80"></div></div></div>
+        <div class="skill"><div class="row"><b>Linux / Bash</b><span>93%</span></div><div class="track"><div class="fill" data-fill="93"></div></div></div>
+        <div class="skill"><div class="row"><b>Git / GitOps</b><span>95%</span></div><div class="track"><div class="fill" data-fill="95"></div></div></div>
+      </div>
+      <div class="card skill-card reveal">
+        <h3>Security Toolkit</h3>
+        <div class="skill"><div class="row"><b>Metasploit / Burp Suite Pro</b><span>89%</span></div><div class="track"><div class="fill" data-fill="89"></div></div></div>
+        <div class="skill"><div class="row"><b>Nmap / Wireshark / tcpdump</b><span>90%</span></div><div class="track"><div class="fill" data-fill="90"></div></div></div>
+        <div class="skill"><div class="row"><b>OWASP ZAP / Nikto</b><span>84%</span></div><div class="track"><div class="fill" data-fill="84"></div></div></div>
+        <div class="skill"><div class="row"><b>Ghidra / radare2 basics</b><span>68%</span></div><div class="track"><div class="fill" data-fill="68"></div></div></div>
+        <div class="skill"><div class="row"><b>SAST/DAST/SCA pipelines</b><span>88%</span></div><div class="track"><div class="fill" data-fill="88"></div></div></div>
+        <div class="skill"><div class="row"><b>Hashcat / John the Ripper</b><span>80%</span></div><div class="track"><div class="fill" data-fill="80"></div></div></div>
+      </div>
+    </div>
+    <div class="marquee reveal" aria-label="Tools and platforms I work with daily">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="bx">▪</span>TypeScript</span><span class="marquee-item"><span class="bx">▪</span>Python</span><span class="marquee-item"><span class="bx">▪</span>Go</span><span class="marquee-item"><span class="bx">▪</span>React</span><span class="marquee-item"><span class="bx">▪</span>Node.js</span><span class="marquee-item"><span class="bx">▪</span>FastAPI</span><span class="marquee-item"><span class="bx">▪</span>PostgreSQL</span><span class="marquee-item"><span class="bx">▪</span>Docker</span><span class="marquee-item"><span class="bx">▪</span>Kubernetes</span><span class="marquee-item"><span class="bx">▪</span>AWS</span><span class="marquee-item"><span class="bx">▪</span>Burp Suite</span><span class="marquee-item"><span class="bx">▪</span>Metasploit</span><span class="marquee-item"><span class="bx">▪</span>Wireshark</span><span class="marquee-item"><span class="bx">▪</span>Nmap</span><span class="marquee-item"><span class="bx">▪</span>Ghidra</span><span class="marquee-item"><span class="bx">▪</span>Hashcat</span><span class="marquee-item"><span class="bx">▪</span>GitHub Actions</span><span class="marquee-item"><span class="bx">▪</span>Linux</span>
+        <span class="marquee-item"><span class="bx">▪</span>TypeScript</span><span class="marquee-item"><span class="bx">▪</span>Python</span><span class="marquee-item"><span class="bx">▪</span>Go</span><span class="marquee-item"><span class="bx">▪</span>React</span><span class="marquee-item"><span class="bx">▪</span>Node.js</span><span class="marquee-item"><span class="bx">▪</span>FastAPI</span><span class="marquee-item"><span class="bx">▪</span>PostgreSQL</span><span class="marquee-item"><span class="bx">▪</span>Docker</span><span class="marquee-item"><span class="bx">▪</span>Kubernetes</span><span class="marquee-item"><span class="bx">▪</span>AWS</span><span class="marquee-item"><span class="bx">▪</span>Burp Suite</span><span class="marquee-item"><span class="bx">▪</span>Metasploit</span><span class="marquee-item"><span class="bx">▪</span>Wireshark</span><span class="marquee-item"><span class="bx">▪</span>Nmap</span><span class="marquee-item"><span class="bx">▪</span>Ghidra</span><span class="marquee-item"><span class="bx">▪</span>Hashcat</span><span class="marquee-item"><span class="bx">▪</span>GitHub Actions</span><span class="marquee-item"><span class="bx">▪</span>Linux</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 03. SERVICES</span>
+      <h2 class="sec-title">What I can do for you</h2>
+      <p class="sec-sub">From a one-week code review to a full DevSecOps pipeline, the work always ends with the same artefact: a report you can act on and fixes that actually ship.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card service reveal">
+        <span class="num">SVC-01</span>
+        <h3>Secure Software Development</h3>
+        <p>Full-stack features built with security as a requirement, not a review-stage afterthought. Ideal for teams that want velocity without the technical debt of "we'll harden it later".</p>
+        <ul class="feat">
+          <li><span class="tick">✓</span> Full-stack web apps &amp; APIs (TypeScript / Python / Go)</li>
+          <li><span class="tick">✓</span> Auth, session and access-control design that survives audit</li>
+          <li><span class="tick">✓</span> Automated test suites — unit, integration and contract</li>
+          <li><span class="tick">✓</span> Documentation your next hire can actually follow</li>
+        </ul>
+      </div>
+      <div class="card service reveal">
+        <span class="num">SVC-02</span>
+        <h3>Penetration Testing</h3>
+        <p>Scheduled, scoped and authorised offensive testing of your web apps, APIs and infrastructure — with clear reports ranked by real exploitability, not scanner noise.</p>
+        <ul class="feat">
+          <li><span class="tick">✓</span> Web application &amp; API penetration testing (OWASP-aligned)</li>
+          <li><span class="tick">✓</span> External infrastructure &amp; network testing</li>
+          <li><span class="tick">✓</span> Re-testing after remediation — included, not extra</li>
+          <li><span class="tick">✓</span> Executive summary + technical detail, PoC included</li>
+        </ul>
+      </div>
+      <div class="card service reveal">
+        <span class="num">SVC-03</span>
+        <h3>Secure Code Review</h3>
+        <p>A human read-through of your critical paths — auth, payments, file uploads, admin panels — hunting for the logic flaws that scanners wave through and attackers walk through.</p>
+        <ul class="feat">
+          <li><span class="tick">✓</span> Line-by-line review of critical code paths</li>
+          <li><span class="tick">✓</span> Business-logic &amp; privilege-abuse analysis</li>
+          <li><span class="tick">✓</span> Dependency &amp; supply-chain risk assessment (SCA)</li>
+          <li><span class="tick">✓</span> Prioritised fix plan with effort estimates</li>
+        </ul>
+      </div>
+      <div class="card service reveal">
+        <span class="num">SVC-04</span>
+        <h3>DevSecOps &amp; Pipeline Hardening</h3>
+        <p>Security gates wired into your existing CI/CD — secrets scanning, SAST, image scanning — tuned so the signal is loud and the false positives are gone by week two.</p>
+        <ul class="feat">
+          <li><span class="tick">✓</span> Secrets detection &amp; pre-commit guardrails</li>
+          <li><span class="tick">✓</span> Container &amp; dependency scanning in CI</li>
+          <li><span class="tick">✓</span> IaC checks (Terraform / Compose) before deploy</li>
+          <li><span class="tick">✓</span> Practical policy: fail builds on criticals, not cosmetics</li>
+        </ul>
+      </div>
+      <div class="card service reveal">
+        <span class="num">SVC-05</span>
+        <h3>Incident Response &amp; Forensics</h3>
+        <p>When the bad day arrives: containment, evidence preservation, root-cause analysis and a blameless post-incident report that turns a crisis into a checklist.</p>
+        <ul class="feat">
+          <li><span class="tick">✓</span> Containment &amp; eradication playbooks for web compromise</li>
+          <li><span class="tick">✓</span> Log triage, timeline reconstruction, artefact analysis</li>
+          <li><span class="tick">✓</span> Stakeholder communication drafts (the scary emails)</li>
+          <li><span class="tick">✓</span> Post-incident review with concrete hardening steps</li>
+        </ul>
+      </div>
+      <div class="card service reveal">
+        <span class="num">SVC-06</span>
+        <h3>Security Training &amp; Awareness</h3>
+        <p>Hands-on workshops that leave your developers making better decisions long after I'm gone — because a team that can spot an injection bug is a control that never expires.</p>
+        <ul class="feat">
+          <li><span class="tick">✓</span> Secure-coding workshops for engineering teams</li>
+          <li><span class="tick">✓</span> Threat-modeling sessions on your real architecture</li>
+          <li><span class="tick">✓</span> Phishing &amp; social-engineering awareness drills</li>
+          <li><span class="tick">✓</span> CTF-style team exercises with scoreboard</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 04. JOURNEY</span>
+      <h2 class="sec-title">Experience, education &amp; credentials</h2>
+      <p class="sec-sub">The road so far: seven years, three roles, one degree, nine certifications and a long list of systems that now behave better than they used to.</p>
+    </div>
+    <div class="about-grid" style="grid-template-columns:1fr 340px">
+      <div class="tl reveal">
+        <div class="tl-item">
+          <article class="card tl-card">
+            <header><div><h3>Lead Security Engineer &amp; Senior Developer</h3><span class="org">Meridian Systems</span></div><span class="when">2023 — Present</span></header>
+            <p>Own application security across the product portfolio while still shipping features on the platform team. Introduced threat modeling into sprint planning, cut critical-severity findings in production by 70% year-over-year, and lead the incident response rotation.</p>
+            <div class="pill-row"><span class="pill">AppSec program</span><span class="pill">Threat modeling</span><span class="pill">TypeScript</span><span class="pill">Go</span><span class="pill">Incident response</span><span class="pill">Mentoring</span></div>
+          </article>
+        </div>
+        <div class="tl-item">
+          <article class="card tl-card">
+            <header><div><h3>Security Consultant</h3><span class="org">Northgate Advisory</span></div><span class="when">2021 — 2023</span></header>
+            <p>Consulted for 15+ clients across FinTech, SaaS and e-commerce: penetration tests, purple-team exercises and DevSecOps pipeline builds. Delivered 40+ audit reports and trained client dev teams on secure coding patterns.</p>
+            <div class="pill-row"><span class="pill">Pen testing</span><span class="pill">Purple team</span><span class="pill">Burp Suite</span><span class="pill">Metasploit</span><span class="pill">Reporting</span></div>
+          </article>
+        </div>
+        <div class="tl-item">
+          <article class="card tl-card">
+            <header><div><h3>Full-Stack Developer</h3><span class="org">Byteforge Labs</span></div><span class="when">2019 — 2021</span></header>
+            <p>Built and maintained SaaS dashboards and REST/GraphQL APIs for logistics and HR clients. Wrote the internal security checklist that later became company-wide policy — my first hint that the fence-side of the job would win.</p>
+            <div class="pill-row"><span class="pill">Node.js</span><span class="pill">React</span><span class="pill">PostgreSQL</span><span class="pill">CI/CD</span><span class="pill">API design</span></div>
+          </article>
+        </div>
+        <div class="tl-item">
+          <article class="card tl-card">
+            <header><div><h3>IT Support → Junior Developer</h3><span class="org">Bluechip Solutions</span></div><span class="when">2018 — 2019</span></header>
+            <p>Started on the helpdesk, scripted my way off it within six months. Automated patch deployment for 300+ workstations and moved into the dev team writing internal tooling that the support staff still use.</p>
+            <div class="pill-row"><span class="pill">Python</span><span class="pill">Bash</span><span class="pill">Automation</span><span class="pill">Windows/AD</span></div>
+          </article>
+        </div>
+      </div>
+      <aside class="card side-card reveal">
+        <h3 style="font-family:var(--font-head)">Education</h3>
+        <ul class="lg-list">
+          <li><span class="dot">▸</span><div><b>B.Sc. Computer Science</b><br><span class="mono" style="font-size:.7rem;color:var(--muted)">2015 — 2018 · Systems &amp; networks track</span></div></li>
+          <li><span class="dot">▸</span><div><b>Foundation Cyber Security Program</b><br><span class="mono" style="font-size:.7rem;color:var(--muted)">2019 · offensive &amp; defensive track</span></div></li>
+          <li><span class="dot">▸</span><div><b>Ongoing self-study</b><br><span class="mono" style="font-size:.7rem;color:var(--muted)">labs, CTFs, research papers — weekly</span></div></li>
+        </ul>
+        <h3 style="font-family:var(--font-head);margin-top:22px">Certifications</h3>
+        <ul class="lg-list">
+          <li><span class="dot">▸</span>CompTIA Security+</li>
+          <li><span class="dot">▸</span>CEH — Certified Ethical Hacker</li>
+          <li><span class="dot">▸</span>eJPT — Junior Penetration Tester</li>
+          <li><span class="dot">▸</span>CompTIA Network+</li>
+          <li><span class="dot">▸</span>AWS Cloud Practitioner</li>
+          <li><span class="dot">▸</span>Google Cybersecurity Certificate</li>
+          <li><span class="dot">▸</span>Docker Certified Associate</li>
+          <li><span class="dot">▸</span>ISC² CC — Certified in Cybersecurity</li>
+          <li><span class="dot">▸</span>TryHackMe Top 2% (DEF series)</li>
+        </ul>
+        <h3 style="font-family:var(--font-head);margin-top:22px">Recognition</h3>
+        <ul class="lg-list">
+          <li><span class="dot">▸</span>Hall of Fame — 3 vendor programs</li>
+          <li><span class="dot">▸</span>Team CTF — 2nd place, regional 2025</li>
+          <li><span class="dot">▸</span>Internal award — "Fixer of the Year" 2024</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 05. PROJECTS</span>
+      <h2 class="sec-title">Selected work</h2>
+      <p class="sec-sub">Things I've built, broken (on purpose) and hardened. Click any card for the full story: problem, approach, results and stack.</p>
+    </div>
+    <div class="filters reveal" id="proj-filters" role="group" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="dev">Development</button>
+      <button class="filter-btn" data-filter="sec">Security</button>
+      <button class="filter-btn" data-filter="oss">Open Source</button>
+    </div>
+    <div class="projects-grid" id="projects-grid">
+      <button class="proj reveal" data-cat="dev" data-project="0" aria-label="Open project details: Vigil API Gateway">
+        <div class="vis"><span class="big mono">{ }</span><span class="layer"></span><span class="badge">API Platform</span></div>
+        <div class="body">
+          <h3>Vigil — API Gateway &amp; Security Middleware</h3>
+          <p>Rate limiting, JWT validation, request signing and anomaly alerting for 40+ microservices — one gateway, zero trust by default.</p>
+          <div class="tech"><span>TypeScript</span><span>Node.js</span><span>Redis</span><span>Docker</span></div>
+          <span class="more">Case study <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+      <button class="proj reveal" data-cat="sec" data-project="1" aria-label="Open project details: Sentinel SIEM dashboard">
+        <div class="vis"><span class="big mono">▤▤</span><span class="layer"></span><span class="badge">Blue Team</span></div>
+        <div class="body">
+          <h3>Sentinel — SOC Monitoring Dashboard</h3>
+          <p>Real-time log pipeline with correlation rules, alert triage board and incident timelines. Cut mean triage time from 40 to 9 minutes.</p>
+          <div class="tech"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Elastic</span></div>
+          <span class="more">Case study <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+      <button class="proj reveal" data-cat="dev" data-project="2" aria-label="Open project details: LeadFlow CRM">
+        <div class="vis"><span class="big mono">⌗</span><span class="layer"></span><span class="badge">SaaS</span></div>
+        <div class="body">
+          <h3>LeadFlow — Sales Pipeline SaaS</h3>
+          <p>Multi-tenant CRM with role-based access, audit trails and Stripe billing. 1,200+ active users, 99.95% uptime since launch.</p>
+          <div class="tech"><span>React</span><span>Next.js</span><span>Prisma</span><span>Stripe</span></div>
+          <span class="more">Case study <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+      <button class="proj reveal" data-cat="sec" data-project="3" aria-label="Open project details: VulnScan pipeline">
+        <div class="vis"><span class="big mono">! ⌁</span><span class="layer"></span><span class="badge">DevSecOps</span></div>
+        <div class="body">
+          <h3>VulnScan CI — Pipeline Security Gate</h3>
+          <p>SAST + SCA + secrets detection as a CI stage that developers don't mute: 20-minute full scan, ~2% false-positive rate after tuning.</p>
+          <div class="tech"><span>GitHub Actions</span><span>Semgrep</span><span>Trivy</span><span>Gitleaks</span></div>
+          <span class="more">Case study <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+      <button class="proj reveal" data-cat="oss" data-project="4" aria-label="Open project details: Phish Guard browser extension">
+        <div class="vis"><span class="big mono">⌁ ⌗</span><span class="layer"></span><span class="badge">Open Source</span></div>
+        <div class="body">
+          <h3>PhishGuard — Browser Phishing Filter</h3>
+          <p>Open-source extension scoring links on 14 heuristics: homoglyphs, cert age, typosquat distance. 4,000+ weekly users, MIT licensed.</p>
+          <div class="tech"><span>JavaScript</span><span>Manifest V3</span><span>Service Worker</span></div>
+          <span class="more">Case study <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+      <button class="proj reveal" data-cat="oss" data-project="5" aria-label="Open project details: Crypto Lab">
+        <div class="vis"><span class="big mono">⌘</span><span class="layer"></span><span class="badge">Open Source</span></div>
+        <div class="body">
+          <h3>CryptoLab — Cryptography Teaching Toolkit</h3>
+          <p>Interactive playground for classical &amp; modern crypto: frequency analysis, RSA toy keys, hash collisions. Used in 3 university workshops.</p>
+          <div class="tech"><span>Python</span><span>Streamlit</span><span>NumPy</span></div>
+          <span class="more">Case study <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 05.1 SAMPLE VIDEOS</span>
+      <h2 class="sec-title">See the work in motion</h2>
+      <p class="sec-sub">Short walkthroughs, demos and talk excerpts — the fastest way to see how I build, break and explain things. Click a card to watch.</p>
+    </div>
+    <div class="vid-grid" id="vid-grid"></div>
+    <p class="gal-note">Add your sample videos: drop MP4 files into a <span class="mono">videos/</span> folder next to <span class="mono">index.html</span> using the file names shown on each card (keep each under ~25&nbsp;MB — GitHub's per-file limit), or click <span class="mono">Upload</span> on a card to preview yours locally first. Videos already on YouTube? Put the video ID in the <span class="mono">embed</span> field of the <span class="mono">VIDEOS</span> list and the card streams it instead.</p>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-num">// 06. TESTIMONIALS</span>
+      <h2 class="sec-title">What clients &amp; colleagues say</h2>
+      <p class="sec-sub">Unfiltered feedback from people who shipped with me, got tested by me, or were rescued by me.</p>
+    </div>
+    <div class="slider reveal" id="slider">
+      <div class="slides" id="slides">
+        <div class="slide"><div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>Ibrah joined a red-team exercise against a platform two teams had already declared secure — and found an auth bypass in the first week. What stands out is what happened next: a calm report, a fix plan, and he sat with our devs until it shipped. Rare combination.</p>
+          <div class="who"><span class="av">DO</span><div><b>D. Okonkwo</b><small>Head of Engineering, FinScale</small></div></div>
+        </div></div>
+        <div class="slide"><div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>Our SOC analysts were drowning in alerts. The dashboard Ibrah built cut triage from 40 minutes to under ten, and the correlation rules actually explain themselves. Six months later it's still the first tab they open every morning.</p>
+          <div class="who"><span class="av">MR</span><div><b>M. Rahman</b><small>SOC Manager, regional MSSP</small></div></div>
+        </div></div>
+        <div class="slide"><div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>He rebuilt our payment pipeline when the old one kept failing audits. Deadline met, zero downtime, and the audit findings went from 14 open items to one. He's the first contractor we've rebooked without a debate.</p>
+          <div class="who"><span class="av">SL</span><div><b>S. Lindqvist</b><small>CTO, retail-tech scale-up</small></div></div>
+        </div></div>
+        <div class="slide"><div class="quote">
+          <div class="stars">★★★★★</div>
+          <p>Ibrah ran a secure-coding workshop for our whole engineering org. The week after, three teams independently flagged their own injection risks before review. That's the measure of a good trainer — he makes himself unnecessary.</p>
+          <div class="who"><span class="av">AK</span><div><b>A. Kaur</b><small>VP Engineering, SaaS platform</small></div></div>
+        </div></div>
+      </div>
+      <div class="slider-nav">
+        <button class="slider-btn" id="prev-slide" aria-label="Previous testimonial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button class="slider-btn" id="next-slide" aria-label="Next testimonial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 07. BLOG</span>
+      <h2 class="sec-title">Notes from the field</h2>
+      <p class="sec-sub">I write about security that developers can actually use — short, practical, and free of fear-mongering.</p>
+    </div>
+    <div class="blog-grid">
+      <article class="card post reveal" role="button" tabindex="0" aria-label="Request the full post: The ten-minute threat model your team will actually do">
+        <span class="cat">AppSec</span>
+        <h3>The ten-minute threat model your team will actually do</h3>
+        <p>Most teams skip threat modeling because it sounds like a workshop week. Here's the four-question version I run before every major feature — and what it caught in production-adjacent code.</p>
+        <div class="meta"><span>8 min read</span><span>Nov 2026</span></div>
+        <div class="read-cta">Request the full post →</div>
+      </article>
+      <article class="card post reveal" role="button" tabindex="0" aria-label="Request the full post: Your logs have the answer — a triage checklist">
+        <span class="cat">Blue Team</span>
+        <h3>Your logs have the answer: a triage checklist</h3>
+        <p>The first 30 minutes of an incident decide the next 30 days. A field-tested order of operations for log triage — what to pull first, what it tells you, and the three mistakes I still see every time.</p>
+        <div class="meta"><span>12 min read</span><span>Sep 2026</span></div>
+        <div class="read-cta">Request the full post →</div>
+      </article>
+      <article class="card post reveal" role="button" tabindex="0" aria-label="Request the full post: CI gates developers won't hate (or mute)">
+        <span class="cat">DevSecOps</span>
+        <h3>CI gates developers won't hate (or mute)</h3>
+        <p>A security gate everyone bypasses is worse than none at all. Tuning rules, PR-friendly reporting and the false-positive budget that kept our pipeline signal trusted by both sides.</p>
+        <div class="meta"><span>9 min read</span><span>Jul 2026</span></div>
+        <div class="read-cta">Request the full post →</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="life">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 08. LIFE</span>
+      <h2 class="sec-title">Off duty, off the clock</h2>
+      <p class="sec-sub">The version of me that doesn't carry a pager: family, running routes, coffee experiments and the moments that still get quoted at dinner. Click any photo for the story.</p>
+    </div>
+    <div class="filters reveal" id="life-filters" role="group" aria-label="Filter gallery">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="family">Family</button>
+      <button class="filter-btn" data-filter="adventure">Adventures</button>
+      <button class="filter-btn" data-filter="fun">Fun moments</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <p class="gal-note">Real placeholder photos included — these are stock images standing in for your family. Make it yours: drop your own pictures into the <span class="mono">photos/</span> folder next to <span class="mono">index.html</span> keeping the same file names (<span class="mono">family-dinner.jpg</span>, <span class="mono">birthday-cake.jpg</span>, …), or edit the <span class="mono">PHOTOS</span> list in the site's script.</p>
+    <div class="sec-head reveal" style="margin-top:clamp(40px,6vw,64px)">
+      <span class="sec-num">// 08.1</span>
+      <h2 class="sec-title" style="font-size:clamp(1.3rem,3vw,1.7rem)">Overheard in the family group chat</h2>
+      <p class="sec-sub">A weekly digest of things my family finds unforgivable. All quotes are real; all dignity was lost voluntarily.</p>
+    </div>
+    <div class="fun-grid" id="fun-grid"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-num">// 09. FAQ</span>
+      <h2 class="sec-title">Frequently asked</h2>
+      <p class="sec-sub">The questions I get most from clients and recruiters — answered once, properly.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq reveal">
+        <button class="q" aria-expanded="false">What kinds of engagements do you take on?
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="a"><div>Short code reviews (from ~1 week), scoped penetration tests (2–4 weeks), DevSecOps pipeline builds (2–6 weeks), incident response retainers, and long development contracts on secure products. If it involves shipping software or breaking it on purpose, it fits.</div></div>
+      </div>
+      <div class="faq reveal">
+        <button class="q" aria-expanded="false">Do you work with our existing dev team or alongside them?
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="a"><div>Alongside — always. Security work done in isolation from the people who maintain the code doesn't survive handover. I pair with your engineers, write findings into your issue tracker, and stay available during remediation.</div></div>
+      </div>
+      <div class="faq reveal">
+        <button class="q" aria-expanded="false">Can you sign an NDA and work under compliance constraints?
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="a"><div>Yes — mutual NDAs are standard for me, and I've delivered work under PCI-DSS and GDPR-adjacent constraints. Scope and rules of engagement are agreed in writing before any testing begins; no exceptions, no surprise scans.</div></div>
+      </div>
+      <div class="faq reveal">
+        <button class="q" aria-expanded="false">How do you price your work?
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="a"><div>Fixed price for scoped work (reviews, pentests, pipelines), day rate for retainers and incident response, milestone-based for longer builds. Every quote includes the deliverables list and a re-test pass — you're never billed twice for the same finding.</div></div>
+      </div>
+      <div class="faq reveal">
+        <button class="q" aria-expanded="false">Are you open to full-time roles?
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="a"><div>For the right hybrid AppSec/development role, yes — especially teams building security-critical products where I can own both sides of the loop. Remote-first, or hybrid within a reasonable commute.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">// 10. CONTACT</span>
+      <h2 class="sec-title">Let's build — or break — something</h2>
+      <p class="sec-sub">Tell me about the project, the system you want tested, or the incident that has you up at night. I reply to everything within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="card c-info reveal">
+        <h3>Direct channels</h3>
+        <p style="color:var(--muted);font-size:.88rem">The fastest route is WhatsApp — messages land straight on my phone. For anything time-sensitive — an active incident — put <span class="mono">"URGENT-IR"</span> in the subject.</p>
+        <ul class="c-rows">
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15.03L2.24 21.9l4.98-1.28A9.9 9.9 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.44 1.33-2 1.42-.51.08-1.16.11-1.88-.12-.43-.14-.99-.33-1.7-.63-3-1.29-4.95-4.29-5.1-4.49-.15-.2-1.22-1.63-1.22-3.1 0-1.48.77-2.2 1.04-2.5.28-.3.6-.37.8-.37h.57c.18.01.43-.07.67.51.25.6.84 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.23.57.35.08.12.08.72-.17 1.42z"/></svg></span><div><small>WhatsApp — fastest reply</small><a href="#" data-cfg="whatsapp" id="row-wa">WhatsApp chat</a></div></li>
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Email</small><a href="#" data-cfg="email" id="row-email">hello@ibrahk.dev</a></div></li>
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><small>Incident line</small><a href="#" data-cfg="email-urgent" id="row-urgent">urgent-ir@ibrahk.dev</a></div></li>
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><div><small>LinkedIn</small><a href="#" data-cfg="linkedin" id="row-li" target="_blank" rel="noopener">/in/…</a></div></li>
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C16.9 4.7 17.9 5 17.9 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></span><div><small>GitHub</small><a href="#" data-cfg="github" id="row-gh" target="_blank" rel="noopener">@…</a></div></li>
+          <li><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg></span><div><small>Based</small><b>Remote — UTC+0/UTC+3</b></div></li>
+        </ul>
+        <div class="local-time mono" id="local-time" hidden></div>
+        <div class="c-social">
+          <a class="icon-btn" href="#" data-cfg="github" aria-label="GitHub profile"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C16.9 4.7 17.9 5 17.9 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+          <a class="icon-btn" href="#" data-cfg="linkedin" aria-label="LinkedIn profile"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.49 2.49 0 1 1 2.5 6a2.48 2.48 0 0 1 2.48-2.5zM3 8.75h4V21H3zM9.5 8.75h3.8v1.5h.1a4.2 4.2 0 0 1 3.8-2c4.1 0 4.8 2.7 4.8 6.2V21h-4v-5.7c0-1.4 0-3.1-2-3.1s-2.2 1.5-2.2 3V21h-4z"/></svg></a>
+          <a class="icon-btn" href="#" data-cfg="whatsapp" aria-label="Chat on WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15.03L2.24 21.9l4.98-1.28A9.9 9.9 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.44 1.33-2 1.42-.51.08-1.16.11-1.88-.12-.43-.14-.99-.33-1.7-.63-3-1.29-4.95-4.29-5.1-4.49-.15-.2-1.22-1.63-1.22-3.1 0-1.48.77-2.2 1.04-2.5.28-.3.6-.37.8-.37h.57c.18.01.43-.07.67.51.25.6.84 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.23.57.35.08.12.08.72-.17 1.42z"/></svg></a>
+          <a class="icon-btn" href="#" data-cfg="email" aria-label="Email Ibrah"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          <a class="icon-btn" href="#" data-cfg="x" aria-label="X (Twitter) profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg></a>
+        </div>
+        <button class="btn btn-ghost" type="button" id="vcard-btn" style="width:100%;justify-content:center;margin-top:16px">Save my contact card (.vcf)
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button>
+      </div>
+      <form class="card cform reveal" id="contact-form" novalidate>
+        <div class="frow">
+          <div class="fgroup">
+            <label for="f-name">Your name *</label>
+            <input id="f-name" name="name" type="text" placeholder="Ada Lovelace" required maxlength="80">
+            <span class="err">Please tell me your name.</span>
+          </div>
+          <div class="fgroup">
+            <label for="f-email">Email *</label>
+            <input id="f-email" name="email" type="email" placeholder="ibrahk@gmail.com" required>
+            <span class="err">That email doesn't look valid.</span>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label for="f-type">What's this about? *</label>
+          <select id="f-type" name="type" required>
+            <option value="" selected disabled>Choose one…</option>
+            <option>Software development</option>
+            <option>Penetration testing</option>
+            <option>Code review / audit</option>
+            <option>DevSecOps / pipeline work</option>
+            <option>Incident response — urgent</option>
+            <option>Training / workshop</option>
+            <option>Something else</option>
+          </select>
+          <span class="err">Pick the closest match.</span>
+        </div>
+        <div class="fgroup">
+          <label for="f-msg">Project details *</label>
+          <textarea id="f-msg" name="message" placeholder="What are you building or defending? Timeline, stack, constraints — anything helps." required minlength="20" maxlength="2000"></textarea>
+          <span class="err">A few more words, please (20+ characters) — it helps me reply usefully.</span>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center" id="send-btn">Send Message
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+        <div class="send-alt">
+          <button class="btn btn-ghost" type="button" id="send-email">Send via Email
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
+          <button class="btn btn-ghost" type="button" id="send-copy">Copy message
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        </div>
+        <p class="form-note">On send, your message opens WhatsApp or your email app already filled in — press send there and it lands directly with me. Nothing is stored on this page.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="#hero" style="margin-bottom:12px"><span class="logo">IK</span>ibrahk<span class="tld">.dev</span></a>
+        <p style="max-width:260px">Software developer and cyber security specialist. Building resilient systems, breaking fragile ones, and leaving both better than I found them.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li>
+      </ul></div>
+      <div><h4>More</h4><ul>
+        <li><a href="#experience">Journey</a></li><li><a href="#blog">Blog</a></li>
+        <li><a href="#life">Life</a></li><li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/kakuruibrah-gif" data-cfg="github">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/feed" data-cfg="linkedin">LinkedIn</a></li>
+        <li><a href="https://x.com/home" data-cfg="x">X / Twitter</a></li>
+        <li><a href="https://web.whatsapp.com/" data-cfg="whatsapp">WhatsApp</a></li>
+        <li><a href="kakuruibrah@gmail.com" data-cfg="email">Email</a></li>
+      </ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> Ibrah K — designed &amp; built with intent, caffeine and zero frameworks.</span>
+      <span class="mono">$ echo "stay curious, stay patched"</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" id="wa-fab" href="https://web.whatsapp.com/" aria-label="Chat with me on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15.03L2.24 21.9l4.98-1.28A9.9 9.9 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.44 1.33-2 1.42-.51.08-1.16.11-1.88-.12-.43-.14-.99-.33-1.7-.63-3-1.29-4.95-4.29-5.1-4.49-.15-.2-1.22-1.63-1.22-3.1 0-1.48.77-2.2 1.04-2.5.28-.3.6-.37.8-.37h.57c.18.01.43-.07.67.51.25.6.84 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.23.57.35.08.12.08.72-.17 1.42z"/></svg>
+</a>
+
+<button class="to-top" id="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<div class="modal lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="backdrop" data-close></div>
+  <div class="panel">
+    <button class="close" data-close aria-label="Close photo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="lb-media" id="lb-media"></div>
+    <div class="lb-bar">
+      <div class="t"><b id="lb-title"></b><small id="lb-note"></small></div>
+      <span class="lb-count" id="lb-count"></span>
+      <div class="lb-nav">
+        <button class="slider-btn" id="lb-prev" aria-label="Previous photo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+        <button class="slider-btn" id="lb-next" aria-label="Next photo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="backdrop" data-close></div>
+  <div class="panel">
+    <button class="close" data-close aria-label="Close details">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <span class="sec-num" id="modal-num"></span>
+    <h3 id="modal-title"></h3>
+    <div class="meta" id="modal-meta"></div>
+    <h4>Problem</h4><ul id="modal-problem"></ul>
+    <h4>Approach</h4><ul id="modal-approach"></ul>
+    <h4>Results</h4><ul id="modal-results"></ul>
+    <h4>Stack</h4><div class="pill-row" id="modal-stack"></div>
+    <div class="links" id="modal-links">
+      <a class="btn btn-primary" id="modal-live" href="#" target="_blank" rel="noopener">Live demo</a>
+      <a class="btn btn-ghost" id="modal-code" href="#" target="_blank" rel="noopener">Source code</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title">
+  <div class="backdrop" data-close></div>
+  <div class="panel vm-panel">
+    <button class="close" data-close aria-label="Close video">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 id="vm-title" style="font-family:var(--font-head);padding-right:30px"></h3>
+    <div class="vm-media" id="vm-media"></div>
+    <p class="vm-hint" id="vm-hint"></p>
+  </div>
+</div>
+
+<div class="modal palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="backdrop" data-close></div>
+  <div class="panel">
+    <input class="pal-input" id="pal-input" type="text" placeholder="Jump to a section or run a command…" autocomplete="off" spellcheck="false">
+    <div class="pal-list" id="pal-list"></div>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- 0. CONTACT CONFIG — fill this in (2 minutes) ---------- */
+/* The site builds every contact link from these. Replace the '' values:
+   email    : your real inbox (shown on the site, used by "Send via Email")
+   whatsapp : your WhatsApp number in INTERNATIONAL format, digits only — e.g. '254712345678'
+              (no +, no spaces). Form messages and the green button land there.
+   linkedin : your handle — linkedin.com/in/<handle>
+   github   : your username — github.com/<username>
+   x        : your X/Twitter handle (optional — left '' the link simply hides)
+   tz       : your UTC offset in hours (e.g. 3 = UTC+3) — shows your local time
+              on the contact card. Set to '' to hide the clock.                   */
+var CONFIG={
+  email:'kakuruibrah@gmail.com',        // e.g. 'ibrah@example.com'
+  whatsapp:'https://web.whatsapp.com/',     // e.g. '254712345678'
+  linkedin:'https://www.linkedin.com/feed',     // e.g. 'ibrah-k'
+  github:'kakuruibrah-gif',       // e.g. 'ibrahk'
+  x:'https://x.com/home',            // e.g. 'ibrahk' (optional)
+  tz:+3             // your UTC offset (number) or '' to hide
+};
+
+/* ---------- 1. THEME (persisted, auto-detects system preference) ---------- */
+var themeBtn=$('#theme-toggle');
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('ik-theme',t)}catch(e){}
+}
+try{
+  var saved=localStorage.getItem('ik-theme');
+  if(saved)setTheme(saved);
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)setTheme('light');
+}catch(e){}
+themeBtn.addEventListener('click',function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  var next=cur==='dark'?'light':'dark';
+  setTheme(next);
+  toast('✓','Theme switched','Now viewing the '+next+' theme.');
+});
+
+/* ---------- 2. NAV: scroll state, active link, mobile menu ---------- */
+var nav=$('#nav'),progress=$('#scroll-progress'),toTop=$('#to-top');
+var menuBtn=$('#menu-btn'),navLinks=$('#nav-links');
+menuBtn.addEventListener('click',function(){navLinks.classList.toggle('open')});
+$$('#nav-links a').forEach(function(a){a.addEventListener('click',function(){navLinks.classList.remove('open')})});
+
+var sections=$$('main section, #hero, footer');
+var linkMap={};
+$$('#nav-links a').forEach(function(a){linkMap[a.getAttribute('href').slice(1)]=a});
+function onScroll(){
+  var y=window.scrollY;
+  nav.classList.toggle('scrolled',y>10);
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(h>0?(y/h)*100:0)+'%';
+  toTop.classList.toggle('show',y>500);
+  var cur='';
+  for(var i=0;i<sections.length;i++){
+    var s=sections[i];
+    if(s.getBoundingClientRect().top<=140)cur=s.id;
+  }
+  if(cur&&linkMap[cur]){ $$('#nav-links a').forEach(function(a){a.classList.remove('active')}); linkMap[cur].classList.add('active'); }
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ---------- 3. TYPED ROLES ---------- */
+var roles=['Software Developer','Cyber Security Specialist','Penetration Tester','DevSecOps Engineer','Incident Responder','Security Trainer'];
+var typed=$('#typed'),ri=0,ci=0,del=false;
+(function type(){
+  var word=roles[ri];
+  typed.textContent=word.slice(0,ci);
+  if(!del&&ci<word.length){ci++;setTimeout(type,62)}
+  else if(!del&&ci===word.length){del=true;setTimeout(type,1900)}
+  else if(del&&ci>0){ci--;setTimeout(type,30)}
+  else{del=false;ri=(ri+1)%roles.length;setTimeout(type,350)}
+})();
+
+/* ---------- 4. ANIMATED TERMINAL ---------- */
+var termLines=[
+  {t:'$ whoami\n',cls:'cmd'},
+  {t:'ibrah_k — 7 yrs shipping + breaking software\n\n',cls:'ok'},
+  {t:'$ cat focus.txt\n',cls:'cmd'},
+  {t:'  [1] building secure products\n  [2] finding what others miss\n  [3] fixing what I find\n\n',cls:'p'},
+  {t:'$ nmap --top-ports 100 target.sys\n',cls:'cmd'},
+  {t:'  22/tcp   open   ssh     hardened ✓\n  80/tcp   open   http    WAF in front ✓\n 443/tcp  open   https   TLS 1.3 ✓\n 8080/tcp open   http     ← exposed admin, reported ✓\n\n',cls:'warn'},
+  {t:'$ checkout -b "fix-everything"\n',cls:'cmd'},
+  {t:'  40 findings triaged · 0 unpatched criticals\n',cls:'ok'},
+  {t:'$ status\n',cls:'cmd'},
+  {t:'  branch: secure · CI: green · pager: quiet\n',cls:'p'},
+  {t:'$ ',cls:'cmd'}
+];
+var termBody=$('#term-body');
+if(termBody){
+  var ti=0,tch=0,out='';
+  function typeTerm(){
+    if(ti>=termLines.length){
+      // restart loop after pause
+      setTimeout(function(){ti=0;tch=0;out='';termBody.innerHTML='';typeTerm()},7000);
+      return;
+    }
+    var line=termLines[ti];
+    if(tch===0&&line.cls)out+='<span class="'+line.cls+'">';
+    out+=line.t[tch]||'';
+    tch++;
+    if(tch>=line.t.length){
+      out+='</span>';
+      ti++;tch=0;
+      termBody.innerHTML=out+'<span class="cursor"></span>';
+      setTimeout(typeTerm,260);
+    }else{
+      termBody.innerHTML=out+'<span class="cursor"></span>';
+      setTimeout(typeTerm,14);
+    }
+  }
+  termBody.innerHTML='';
+  setTimeout(typeTerm,900);
+}
+
+/* ---------- 5. REVEAL ON SCROLL + COUNTERS + BARS ---------- */
+function animateCount(el){
+  var target=parseInt(el.getAttribute('data-count'),10)||0;
+  var suffix=el.getAttribute('data-suffix')||'';
+  var t0=null,dur=1400;
+  function step(ts){
+    if(!t0)t0=ts;
+    var p=Math.min((ts-t0)/dur,1);
+    var eased=1-Math.pow(1-p,3);
+    el.textContent=Math.round(eased*target).toLocaleString()+suffix;
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting)return;
+      var el=en.target;
+      el.classList.add('on');
+      $$('.fill',el).forEach(function(f){f.style.width=(f.getAttribute('data-fill'))+'%'});
+      $$('[data-count]',el).concat(el.hasAttribute('data-count')?[el]:[]).forEach(function(c){if(!c.dataset.done){c.dataset.done=1;animateCount(c)}});
+      io.unobserve(el);
+    });
+  },{threshold:.18});
+  $$('.reveal, .side-card, .skill-card').forEach(function(el){io.observe(el)});
+  $$('.hero-meta b[data-count]').forEach(function(el){io.observe(el)});
+}else{
+  $$('.reveal').forEach(function(e){e.classList.add('on')});
+  $$('.fill').forEach(function(f){f.style.width=f.getAttribute('data-fill')+'%'});
+  $$('[data-count]').forEach(function(c){c.textContent=c.getAttribute('data-count')});
+}
+
+/* ---------- 6. FILTERS (projects + life gallery, scoped) ---------- */
+$$('#proj-filters .filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    $$('#proj-filters .filter-btn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    var f=btn.getAttribute('data-filter');
+    $$('.proj').forEach(function(card){
+      var match=(f==='all')||card.getAttribute('data-cat')===f;
+      card.classList.toggle('hide',!match);
+      if(match){card.style.animation='none';void card.offsetWidth;card.style.animation='pop .4s ease'}
+    });
+  });
+});
+
+/* ---------- 7. PROJECT MODAL ---------- */
+var PROJECTS=[
+ {title:'Vigil — API Gateway & Security Middleware',tag:'API Platform · 2024–2025',
+  problem:['Forty-plus microservices each implemented auth slightly differently — drift, gaps and no central place to enforce policy.','No uniform rate limiting; one noisy tenant could degrade everyone.','No visibility into abnormal request patterns until customers complained.'],
+  approach:['Designed a gateway through which every service call passes: JWT validation, HMAC request signing and per-tenant rate limits enforced in one place.','Redis-backed token buckets and rolling anomaly scores, computed per route and per identity.','Failure philosophy: a request without a valid signature is rejected at the edge — never passed inward "to be checked later".'],
+  results:['95% of auth logic centralised — new services plug in with config, not code.','Abusive traffic flagged automatically; a scraping campaign was detected and throttled in under an hour.','Zero trust by default became a config flag instead of an aspiration.'],
+  stack:['TypeScript','Node.js','Redis','Docker','OpenAPI']},
+ {title:'Sentinel — SOC Monitoring Dashboard',tag:'Blue Team Tooling · 2024',
+  problem:['SOC analysts triaged alerts across five disconnected consoles; average time-to-triage was ~40 minutes.','Alerts arrived without context — no correlated event view, no incident timeline.','Morning shift handover lived in a spreadsheet nobody trusted.'],
+  approach:['Built a log pipeline (FastAPI + PostgreSQL) that normalises events and runs correlation rules expressed in plain YAML — rules engineers can read and write themselves.','Alert board groups related events into incident timelines with one-click drill-down to raw logs.','Handover notes generated automatically from the night\'s activity.'],
+  results:['Time-to-triage cut from ~40 to ~9 minutes.','False-positive volume down ~60% after replacing noisy raw alerting with correlated incidents.','Six months in, it is still the first tab the SOC opens each morning.'],
+  stack:['Python','FastAPI','PostgreSQL','Elastic','Docker']},
+ {title:'LeadFlow — Sales Pipeline SaaS',tag:'Product Build · 2023–2024',
+  problem:['Client needed multi-tenant CRM with strict data isolation, audit trails and billing — a compliance sale depended on it.','Previous off-the-shelf CRM had no per-tenant access model and failed a customer security review.'],
+  approach:['Row-level tenant isolation enforced at the schema layer, not the application layer — one missed WHERE clause cannot leak data.','Full audit trail of every mutation: who, what, when, from where.','Stripe billing with webhook signature verification and idempotent handlers.'],
+  results:['1,200+ active users; 99.95% uptime since launch.','Passed the customer security review that the previous CRM failed.','Tenant isolation survived a dedicated red-team test with zero cross-tenant reads.'],
+  stack:['React','Next.js','Prisma','PostgreSQL','Stripe']},
+ {title:'VulnScan CI — Pipeline Security Gate',tag:'DevSecOps · 2025',
+  problem:['Company had security tooling nobody used: scans ran after deploy, reports landed in a mailbox, findings aged like wine.','Developers had muted the previous gate because it failed builds on style-level noise.'],
+  approach:['Single CI stage orchestrating SAST (Semgrep), SCA (Dependabot+Trivy) and secret detection (Gitleaks), reporting inline on the pull request.','Tuning sprint: every rule that produced more noise than signal was demoted to warn. Policy became "fail on critical, warn on the rest".','Fix nudges include the patch version, so remediation is a one-line change.'],
+  results:['Full scan time ~20 minutes, comfortably inside the PR workflow.','False-positive rate tuned to ~2% — the gate is trusted, so it is not muted.','Median time from critical disclosure to patched image: under 48 hours.'],
+  stack:['GitHub Actions','Semgrep','Trivy','Gitleaks','Docker']},
+ {title:'PhishGuard — Browser Phishing Filter',tag:'Open Source · 2023',
+  problem:['Colleagues kept clicking lookalike domains during a wave of targeted phishing.','Enterprise filters only see the mail; the browser click is where the damage happens.'],
+  approach:['Manifest V3 extension scoring every visited link on 14 heuristics: homoglyphs (rn vs m), cert age, typosquat distance to known brands, URL entropy and more.','All scoring runs locally — no browsing history leaves the machine; the design itself is a privacy decision.','Aggressive block page explains exactly which heuristic fired, turning each block into a 10-second lesson.'],
+  results:['4,000+ weekly active users across 30+ countries.','Caught 3 targeted campaigns against real companies during pilot testing.','MIT licensed; the ruleset is now community-maintained.'],
+  stack:['JavaScript','Manifest V3','Service Worker','WebExtensions API']},
+ {title:'CryptoLab — Cryptography Teaching Toolkit',tag:'Open Source · 2022',
+  problem:['University workshop students were learning crypto from slides — memorable for the wrong reasons.','Existing tools were either toy-level, ad-supported or wrapped real crypto badly.'],
+  approach:['Interactive playground: classical ciphers with live frequency analysis, RSA with deliberately small keys so the math is visible, hash collision playground.','Every exercise pairs the tool with the attack that breaks it — cryptography taught by breaking it.','Runs entirely client-side; safe for classroom laptops.'],
+  results:['Used in 3 university workshops and 2 corporate training sessions.','Students could explain padding-oracle intuition in their own words afterwards — the goal of the whole project.','Maintained as a teaching reference with 60+ starred forks.'],
+  stack:['Python','Streamlit','NumPy','pycryptodome']}
+];
+var modal=$('#project-modal');
+function openModal(i){
+  var p=PROJECTS[i];if(!p)return;
+  $('#modal-num').textContent='// PROJECT '+(i+1).toString().padStart(2,'0');
+  $('#modal-title').textContent=p.title;
+  $('#modal-meta').innerHTML='<span class="pill">'+p.tag+'</span>';
+  var fill=function(sel,arr){$(sel).innerHTML=arr.map(function(x){return '<li>'+x+'</li>'}).join('')};
+  fill('#modal-problem',p.problem);
+  fill('#modal-approach',p.approach);
+  fill('#modal-results',p.results);
+  $('#modal-stack').innerHTML=p.stack.map(function(s){return '<span class="pill">'+s+'</span>'}).join('');
+  var pLive=$('#modal-live'),pCode=$('#modal-code'),hasLinks=false;
+  if(p.live){pLive.setAttribute('href',p.live);pLive.style.display='';hasLinks=true}else pLive.style.display='none';
+  if(p.code){pCode.setAttribute('href',p.code);pCode.style.display='';hasLinks=true}else pCode.style.display='none';
+  $('#modal-links').style.display=hasLinks?'':'none';
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+  modal.querySelector('.close').focus();
+}
+$$('.proj').forEach(function(card){
+  card.addEventListener('click',function(){openModal(parseInt(card.getAttribute('data-project'),10))});
+});
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+function closeAnyModal(el){
+  var m=el.closest('.modal');if(!m)return;
+  if(m.id==='video-modal'){closeVideoModal();return}
+  m.classList.remove('open');document.body.style.overflow='';
+}
+$$('[data-close]').forEach(function(el){el.addEventListener('click',function(){closeAnyModal(el)})});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  var open=document.querySelector('.modal.open');
+  if(!open)return;
+  if(open.id==='video-modal')closeVideoModal();
+  else{open.classList.remove('open');document.body.style.overflow=''}
+});
+
+/* ---------- 8. TESTIMONIAL CAROUSEL ---------- */
+var slides=$('#slides'),dotsBox=$('#dots');
+if(slides){
+  var idx=0,N=$$('.slide',slides).length,auto;
+  for(var d=0;d<N;d++){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Go to testimonial '+(d+1));(function(n){b.addEventListener('click',function(){go(n);resetAuto()})})(d);dotsBox.appendChild(b)}
+  function go(n){
+    idx=(n+N)%N;
+    slides.style.transform='translateX(-'+idx*100+'%)';
+    $$('.dot',dotsBox).forEach(function(x,i){x.classList.toggle('active',i===idx)});
+  }
+  function resetAuto(){clearInterval(auto);auto=setInterval(function(){go(idx+1)},6500)}
+  $('#prev-slide').addEventListener('click',function(){go(idx-1);resetAuto()});
+  $('#next-slide').addEventListener('click',function(){go(idx+1);resetAuto()});
+  go(0);resetAuto();
+}
+
+/* ---------- 9. FAQ ACCORDION ---------- */
+$$('.faq').forEach(function(f){
+  var q=$('.q',f);
+  q.addEventListener('click',function(){
+    var open=f.classList.contains('open');
+    $$('.faq').forEach(function(x){x.classList.remove('open');$('.q',x).setAttribute('aria-expanded','false')});
+    if(!open){f.classList.add('open');q.setAttribute('aria-expanded','true')}
+  });
+});
+
+/* ---------- 10. CONTACT FORM + TOASTS ---------- */
+function toast(icon,title,msg){
+  var box=$('#toasts');
+  var t=document.createElement('div');
+  t.className='toast ok';
+  t.innerHTML='<span class="t-ico">'+icon+'</span><div><b>'+title+'</b><small>'+msg+'</small></div>';
+  box.appendChild(t);
+  setTimeout(function(){t.style.opacity='0';t.style.transition='opacity .5s'},4200);
+  setTimeout(function(){t.remove()},4800);
+}
+var form=$('#contact-form');
+
+/* Every contact channel reads the CONFIG block at the top of this script. */
+function cfg(k){return (CONFIG[k]||'').trim()}
+function waUrl(text){return 'https://wa.me/'+cfg('whatsapp')+'?text='+encodeURIComponent(text)}
+function cfgHint(k){
+  var what={whatsapp:'CONFIG.whatsapp — your WhatsApp number, international format, digits only (e.g. 254712345678)',
+    email:'CONFIG.email — your real inbox',linkedin:'CONFIG.linkedin — your handle (linkedin.com/in/<handle>)',
+    github:'CONFIG.github — your username (github.com/<username>)',x:'CONFIG.x — your X / Twitter handle'}[k];
+  toast('!','Channel not configured yet','Site owner: set '+what+' in the CONFIG block at the top of the script, then reload.');
+}
+function wireChannel(el,k){
+  var url=null;
+  if(k==='whatsapp'&&cfg('whatsapp'))url=waUrl('Hello Ibrah! I found your portfolio and wanted to reach out.');
+  else if(k==='email'&&cfg('email'))url='mailto:'+cfg('email');
+  else if(k==='email-urgent'&&cfg('email'))url='mailto:urgent-ir@'+cfg('email').split('@').pop();
+  else if(k==='linkedin'&&cfg('linkedin'))url='https://www.linkedin.com/in/'+cfg('linkedin');
+  else if(k==='github'&&cfg('github'))url='https://github.com/'+cfg('github');
+  else if(k==='x'&&cfg('x'))url='https://x.com/'+cfg('x');
+  if(url){
+    el.setAttribute('href',url);
+    if(url.indexOf('http')===0){el.target='_blank';el.setAttribute('rel','noopener')}
+  }else if(k==='x'){el.style.display='none'}
+  else{el.addEventListener('click',function(ev){ev.preventDefault();cfgHint(k)})}
+}
+$$('[data-cfg]').forEach(function(el){wireChannel(el,el.getAttribute('data-cfg'))});
+if(cfg('linkedin'))$('#row-li').textContent='/in/'+cfg('linkedin');
+if(cfg('github'))$('#row-gh').textContent='@'+cfg('github');
+if(cfg('whatsapp'))$('#row-wa').textContent='Chat now — +'+cfg('whatsapp');
+if(cfg('email')){$('#row-email').textContent=cfg('email');$('#row-urgent').textContent='urgent-ir@'+cfg('email').split('@').pop()}
+var fab=$('#wa-fab');
+if(fab){
+  if(cfg('whatsapp')){
+    fab.setAttribute('href',waUrl('Hello Ibrah! I found your portfolio and wanted to reach out.'));
+    fab.target='_blank';fab.setAttribute('rel','noopener');
+  }else{
+    fab.addEventListener('click',function(ev){ev.preventDefault();cfgHint('whatsapp')});
+  }
+}
+
+/* Form: validates, then hands the finished message to WhatsApp, the visitor's
+   email app, or the clipboard — the message always reaches Ibrah directly. */
+function readForm(){
+  var ok=true;
+  function check(id,test){
+    var input=$('#'+id),group=input.closest('.fgroup');
+    var bad=!test(input.value.trim());
+    group.classList.toggle('bad',bad);
+    if(bad)ok=false;
+  }
+  check('f-name',function(v){return v.length>1});
+  check('f-email',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)});
+  check('f-type',function(v){return v!==''});
+  check('f-msg',function(v){return v.length>=20});
+  if(!ok){toast('!','Almost there','Please fix the highlighted fields and try again.');return null}
+  return {name:$('#f-name').value.trim(),email:$('#f-email').value.trim(),type:$('#f-type').value,msg:$('#f-msg').value.trim()};
+}
+function composeMsg(d){
+  return 'Hello Ibrah!\n\nFrom: '+d.name+' ('+d.email+')\nTopic: '+d.type+'\n\n'+d.msg+'\n\n— sent from the portfolio contact form';
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  ta.remove();
+}
+function copyText(text){
+  function done(){toast('✓','Copied to clipboard','Paste the message into any chat or email — it reaches me the same way.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done()});
+  }else{fallbackCopy(text);done()}
+}
+function deliver(kind){
+  var d=readForm();if(!d)return;
+  var text=composeMsg(d);
+  if(kind==='wa'){
+    if(!cfg('whatsapp')){cfgHint('whatsapp');return}
+    window.open(waUrl(text),'_blank');
+    toast('→','Opening WhatsApp','Your message is pre-filled there — press send and it lands directly on my phone.');
+    form.reset();
+  }else if(kind==='email'){
+    if(!cfg('email')){cfgHint('email');return}
+    window.location.href='mailto:'+cfg('email')+'?subject='+encodeURIComponent('Portfolio contact: '+d.type+' — '+d.name)+'&body='+encodeURIComponent(text);
+    toast('@','Opening your email app','The message is pre-filled and addressed to me — just hit send.');
+    form.reset();
+  }else{
+    copyText(text);
+  }
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(cfg('whatsapp'))deliver('wa');
+  else if(cfg('email'))deliver('email');
+  else{readForm();cfgHint('whatsapp')}
+});
+$('#send-email').addEventListener('click',function(){deliver('email')});
+$('#send-copy').addEventListener('click',function(){deliver('copy')});
+
+/* Blog posts: clicking a card drops a ready-to-send request into the contact form. */
+$$('.post').forEach(function(card){
+  card.addEventListener('click',function(){
+    var t=$('h3',card).textContent;
+    $('#f-type').value='Something else';
+    $('#f-msg').value='Hi Ibrah — I would love to read your full post "'+t+'". Could you send it to me?';
+    document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){$('#f-name').focus()},700);
+    toast('@','Draft ready in the contact form','I pre-filled a request for "'+t+'" — add your name and email, then hit send.');
+  });
+});
+
+/* ---------- 12. LIFE: GALLERY + LIGHTBOX + FUN MOMENTS ---------- */
+/* Swap in your own photos: drop files into the photos/ folder next to index.html
+   and set src:'photos/your.jpg'. Keep src:'' for a styled placeholder tile.
+   cats: family | adventure | fun */
+var PH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+var PHOTOS=[
+  {src:'\main.jpeg',cat:'family',title:'The whole crew, reunited',note:'First dinner in three years with everyone at one table. My mother still asked why I look tired.'},
+  {src:'https://unsplash.com/',cat:'family',title:'Birthday protocol',note:'My niece appointed me Official Cake Guardian. The title came with zero cake-related authority.'},
+  {src:'photos/coffee-brewing.jpg',cat:'family',title:'Family coffee debate',note:'We take pour-over versus moka pot very seriously in this household. Tempers were high. Beans were excellent.'},
+  {src:'photos/sunrise-summit.jpg',cat:'adventure',title:'Sunrise at the summit',note:'Ten-kilometre trail run ending at this view. The alarm went off at 4:30 and I have never once regretted it.'},
+  {src:'photos/hiking-trail.jpg',cat:'adventure',title:'Hill-country hiking week',note:'Three days, two maps, one wrong turn that found the best lookout of the trip.'},
+  {src:'photos/coast-road.jpg',cat:'adventure',title:'Coast road trip',note:'Windows down, terrible playlist, roadside grilled corn that outperformed every restaurant of the trip.'},
+  {src:'photos/game-night.jpg',cat:'fun',title:'Mario Kart grudge match',note:'Lost to my youngest cousin by half a banana peel. My family has never let this go. It has been two years.'},
+  {src:'photos/cookies.jpg',cat:'fun',title:'The midnight cookie incident',note:'Woke the whole house at 1 a.m. because the smoke detector is, technically, a security system. Correct behaviour, wrong context.'},
+  {src:'photos/karaoke.jpg',cat:'fun',title:'Family karaoke night',note:'My rendition of a classic was described by an anonymous family voter as "a security incident". I maintain it was passion.'}
+];
+var CATLABEL={family:'Family',adventure:'Adventure',fun:'Fun'};
+var galleryEl=$('#gallery');
+var lb=$('#lightbox'),lbMedia=$('#lb-media'),lbTitle=$('#lb-title'),lbNote=$('#lb-note'),lbCount=$('#lb-count');
+var lbIdx=0,lbVisible=[];
+function renderGallery(){
+  var f=(document.querySelector('#life-filters .filter-btn.active')||{getAttribute:function(){return 'all'}}).getAttribute('data-filter');
+  galleryEl.innerHTML='';
+  lbVisible=[];
+  PHOTOS.forEach(function(p,i){
+    var match=(f==='all')||p.cat===f;
+    var tile=document.createElement('button');
+    tile.className='photo-tile'+(match?'':' hide');
+    tile.setAttribute('aria-label','Open photo: '+p.title);
+    tile.innerHTML=(p.src?'<img src="'+p.src+'" alt="'+p.title+'" loading="lazy">':'<span class="media">'+PH_ICON+'</span>')+
+      '<span class="cat-tab">'+(CATLABEL[p.cat]||p.cat)+'</span>'+
+      '<span class="scrim"><b>'+p.title+'</b><small>'+(p.src?'photo':'placeholder — add yours')+'</small></span>';
+    if(match){lbVisible.push(i)}
+    tile.addEventListener('click',function(){openLb(i)});
+    galleryEl.appendChild(tile);
+  });
+}
+function openLb(i){
+  lbIdx=i;
+  var p=PHOTOS[i];
+  lbMedia.innerHTML=p.src?'<img src="'+p.src+'" alt="'+p.title+'">':'<span class="media">'+PH_ICON+'</span>';
+  lbTitle.textContent=p.title;
+  lbNote.textContent=p.note+' — '+(CATLABEL[p.cat]||p.cat);
+  var pos=lbVisible.indexOf(i);
+  lbCount.textContent=(pos+1)+' / '+lbVisible.length;
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+  lb.querySelector('.close').focus();
+}
+function stepLb(dir){
+  var pos=lbVisible.indexOf(lbIdx);
+  var next=lbVisible[(pos+dir+lbVisible.length)%lbVisible.length];
+  openLb(next);
+}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+if(galleryEl){
+  renderGallery();
+  $$('#life-filters .filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      $$('#life-filters .filter-btn').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      renderGallery();
+    });
+  });
+  $('#lb-prev').addEventListener('click',function(){stepLb(-1)});
+  $('#lb-next').addEventListener('click',function(){stepLb(1)});
+  $$('#lightbox [data-close]').forEach(function(el){el.addEventListener('click',closeLb)});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')closeLb();
+    if(e.key==='ArrowLeft')stepLb(-1);
+    if(e.key==='ArrowRight')stepLb(1);
+  });
+}
+var FUN=[
+  {who:'Mum',when:'Sunday 21:14',txt:'Are you eating properly? You replied to my message in 30 seconds. Only hackers type that fast.'},
+  {who:'Dad',when:'Friday 18:02',txt:'The Wi-Fi asked me for a password again. I have written it on the fridge. Is that the "cloud" you keep mentioning?'},
+  {who:'My sister',when:'Tuesday 09:40',txt:'You put a password on the family TV. It has been 6 days. The kids are suffering. Negotiate terms.'},
+  {who:'My niece, via Mum\'s phone',when:'Saturday 11:20',txt:'Uncle. Why does your lock screen say "security is not a product". Grown-ups are confusing.'},
+  {who:'My cousin',when:'Thursday 23:55',txt:'Bro your "5 minute" router fix took 2 hours and now the printer speaks only English. What did you do to it'},
+  {who:'Grandad',when:'Monday 15:37',txt:'I have pressed the computer button as instructed. Nothing has happened. I suspect the Russians. Please call me back.'}
+];
+var funGrid=$('#fun-grid');
+if(funGrid){
+  FUN.forEach(function(f){
+    var c=document.createElement('div');
+    c.className='card fun-card reveal';
+    c.innerHTML='<div class="log-head"><span>#family-group · '+f.who+'</span><time>'+f.when+'</time></div><p>"'+f.txt+'"</p>';
+    funGrid.appendChild(c);
+  });
+}
+
+/* ---------- 12.5 VIDEO SHOWCASE + LOCAL UPLOAD PREVIEW ---------- */
+/* Add your sample videos: drop MP4 files into a videos/ folder next to index.html
+   using the file names below, or paste a YouTube video ID into embed to stream it. */
+var VIDEOS=[
+ {file:'videos/demo-reel.mp4',embed:'',tag:'Showreel',title:'Demo reel — 60 seconds of building & breaking',desc:'A fast cut across dashboards, pipelines, pentest tooling and the hardened fixes that followed.'},
+ {file:'videos/project-walkthrough.mp4',embed:'',tag:'Deep dive',title:'Vigil walkthrough — designing a secure API gateway',desc:'How the auth, rate-limiting and anomaly layers fit together, and why each decision was made.'},
+ {file:'videos/security-talk.mp4',embed:'',tag:'Speaking',title:'"Think like an attacker" — talk excerpt',desc:'A ten-minute conference excerpt on reading code the way an adversary does.'}
+];
+var vidGrid=$('#vid-grid');
+var vm=$('#video-modal');
+var vidLastUrl=null;
+function closeVideoModal(){
+  vm.classList.remove('open');
+  document.body.style.overflow='';
+  $('#vm-media').innerHTML='';
+  $('#vm-hint').textContent='';
+  if(vidLastUrl){URL.revokeObjectURL(vidLastUrl);vidLastUrl=null}
+}
+function openVideoModal(i,localUrl){
+  var v=VIDEOS[i];if(!v)return;
+  $('#vm-title').textContent=v.title;
+  var media=$('#vm-media');
+  if(localUrl){
+    media.innerHTML='<video src="'+localUrl+'" controls autoplay playsinline></video>';
+    $('#vm-hint').textContent='Previewing your file locally. To keep it on the site: create a videos/ folder next to index.html and save it as '+v.file+' — the same folder ships when you upload to GitHub, Netlify or any host.';
+  }else if(v.embed){
+    media.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.embed+'" title="'+v.title+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    $('#vm-hint').textContent='Streaming from YouTube — swap or remove the embed ID in the VIDEOS list anytime.';
+  }else{
+    media.innerHTML='<video src="'+v.file+'" controls playsinline preload="metadata"></video>';
+    $('#vm-hint').textContent='';
+  }
+  if(localUrl)vidLastUrl=localUrl;
+  vm.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+if(vidGrid){
+  var vidInput=document.createElement('input');
+  vidInput.type='file';vidInput.accept='video/*';vidInput.style.display='none';
+  document.body.appendChild(vidInput);
+  var vidPickFor=0;
+  VIDEOS.forEach(function(v,i){
+    var card=document.createElement('div');
+    card.className='vid-card';
+    card.setAttribute('role','button');card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label',v.title);
+    var mediaInner;
+    if(v.embed){mediaInner='<img src="https://i.ytimg.com/vi/'+v.embed+'/hqdefault.jpg" alt="" loading="lazy">'}
+    else{mediaInner='<video src="'+v.file+'" preload="metadata" muted playsinline></video>'}
+    card.innerHTML='<div class="vid-media">'+mediaInner+'</div>'+
+      '<div class="vid-body"><span class="vtag">'+v.tag+'</span><h3>'+v.title+'</h3><p>'+v.desc+'</p>'+
+      '<div class="vid-file"><span class="chip mono">'+v.file+'</span><span class="act mono">…</span></div></div>';
+    vidGrid.appendChild(card);
+    var act=$('.act',card),mediaEl=$('.vid-media',card);
+    var state=v.embed?'ready':'pending';
+    if(v.embed){act.textContent='Watch'}
+    else{
+      var vid=$('video',mediaEl);
+      vid.addEventListener('loadedmetadata',function(){state='ready';act.textContent='Play'});
+      vid.addEventListener('error',function(){state='empty';mediaEl.innerHTML='<span class="vid-ph mono">'+String(i+1).padStart(2,'0')+'</span>';act.textContent='Upload ↑'});
+    }
+    function activate(){
+      if(state==='empty'){vidPickFor=i;vidInput.click();return}
+      openVideoModal(i,null);
+    }
+    card.addEventListener('click',activate);
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+  });
+  vidInput.addEventListener('change',function(){
+    if(!vidInput.files||!vidInput.files[0])return;
+    openVideoModal(vidPickFor,URL.createObjectURL(vidInput.files[0]));
+    vidInput.value='';
+  });
+}
+
+/* ---------- 14. OWNER TOOLS: LOCAL TIME, VCARD, COMMAND PALETTE ---------- */
+/* Local time chip on the contact card — reads CONFIG.tz */
+var tzEl=$('#local-time');
+if(tzEl&&CONFIG.tz!==''&&CONFIG.tz!==undefined&&CONFIG.tz!==null){
+  var off=Number(CONFIG.tz)||0;
+  var tzLabel='UTC'+(off<0?'-':'+')+Math.abs(off);
+  function tickClock(){
+    var now=new Date();
+    var d=new Date(now.getTime()+now.getTimezoneOffset()*60000+off*3600000);
+    var hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');
+    tzEl.textContent='My local time — '+hh+':'+mm+' ('+tzLabel+') · I usually reply within 24 hours';
+  }
+  tzEl.hidden=false;
+  tickClock();
+  setInterval(tickClock,30000);
+}
+
+/* vCard: visitors save your contact details straight from the site */
+var vcardBtn=$('#vcard-btn');
+if(vcardBtn){
+  vcardBtn.addEventListener('click',function(){
+    if(!cfg('email')&&!cfg('whatsapp')){cfgHint('email');return}
+    var lines=['BEGIN:VCARD','VERSION:3.0','N:;Ibrah;;;','FN:Ibrah K — Software Developer & Cyber Security Specialist',
+      'ORG:Ibrah K — Independent','TITLE:Software Developer & Cyber Security Specialist'];
+    if(cfg('email'))lines.push('EMAIL;TYPE=INTERNET:'+cfg('email'));
+    if(cfg('whatsapp'))lines.push('TEL;TYPE=CELL:+'+cfg('whatsapp'));
+    if(cfg('linkedin'))lines.push('URL:https://www.linkedin.com/in/'+cfg('linkedin'));
+    if(cfg('github'))lines.push('URL:https://github.com/'+cfg('github'));
+    lines.push('URL:'+location.origin+location.pathname);
+    lines.push('END:VCARD');
+    var blob=new Blob([lines.join('\r\n')],{type:'text/vcard'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='ibrah-k.vcf';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    toast('✓','Contact card downloaded','Open the .vcf file to add me to your contacts in one tap.');
+  });
+}
+
+/* Command palette — Ctrl+K (or /) opens a quick jump to every section and action */
+var pal=$('#palette'),palInput=$('#pal-input'),palList=$('#pal-list');
+function palGo(sel){
+  var el=document.querySelector(sel);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+var PAL_ITEMS=[
+  {k:'01',label:'About — who I am',kw:'bio story',act:function(){palGo('#about')}},
+  {k:'02',label:'Skills — two arsenals',kw:'stack tools',act:function(){palGo('#skills')}},
+  {k:'03',label:'Services — what I do for you',kw:'hire pentest devsecops',act:function(){palGo('#services')}},
+  {k:'04',label:'Journey — experience & credentials',kw:'cv career certs',act:function(){palGo('#experience')}},
+  {k:'05',label:'Projects — selected work',kw:'case studies portfolio',act:function(){palGo('#projects')}},
+  {k:'05.1',label:'Sample videos',kw:'reel demo watch',act:function(){palGo('#videos')}},
+  {k:'06',label:'Testimonials — client words',kw:'reviews feedback',act:function(){palGo('#testimonials')}},
+  {k:'07',label:'Blog — notes from the field',kw:'writing articles',act:function(){palGo('#blog')}},
+  {k:'08',label:'Off duty — life & gallery',kw:'photos family fun',act:function(){palGo('#life')}},
+  {k:'09',label:'FAQ',kw:'questions pricing nda',act:function(){palGo('#faq')}},
+  {k:'10',label:'Contact — start a conversation',kw:'message whatsapp email hire',act:function(){palGo('#contact')}},
+  {k:'#',label:'Toggle dark / light theme',kw:'theme mode color',act:function(){themeBtn.click()}},
+  {k:'@',label:'Copy my email address',kw:'email copy mail',hide:function(){return !cfg('email')},act:function(){copyText(cfg('email'))}},
+  {k:'→',label:'Open a WhatsApp chat with me',kw:'whatsapp chat message',hide:function(){return !cfg('whatsapp')},act:function(){window.open(waUrl('Hello Ibrah! I found your portfolio and wanted to reach out.'),'_blank')}},
+  {k:'v',label:'Save my contact card (.vcf)',kw:'vcard contact download',act:function(){vcardBtn.click()}},
+  {k:'↑',label:'Back to top',kw:'top scroll start',act:function(){window.scrollTo({top:0,behavior:'smooth'})}}
+];
+var palSel=0,palShown=[];
+function palRender(q){
+  q=(q||'').toLowerCase();
+  palShown=PAL_ITEMS.filter(function(it){
+    if(it.hide&&it.hide())return false;
+    return !q||(it.label+' '+it.kw).toLowerCase().indexOf(q)>-1;
+  });
+  if(palSel>=palShown.length)palSel=Math.max(palShown.length-1,0);
+  palList.innerHTML=palShown.length?palShown.map(function(it,i){
+    return '<button class="pal-item'+(i===palSel?' sel':'')+'" data-i="'+i+'" type="button"><span class="k">'+it.k+'</span>'+it.label+'<small>enter</small></button>';
+  }).join(''):'<div class="pal-empty">Nothing matches "'+q+'" — try "contact" or "theme".</div>';
+  $$('.pal-item',palList).forEach(function(b){
+    b.addEventListener('click',function(){palRun(parseInt(b.getAttribute('data-i'),10))});
+  });
+}
+function palRun(i){
+  var it=palShown[i];if(!it)return;
+  closePalette();
+  setTimeout(function(){it.act()},80);
+}
+function openPalette(){
+  pal.classList.add('open');
+  document.body.style.overflow='hidden';
+  palInput.value='';palSel=0;palRender('');
+  setTimeout(function(){palInput.focus()},40);
+}
+function closePalette(){
+  pal.classList.remove('open');
+  document.body.style.overflow='';
+}
+if(pal){
+  palInput.addEventListener('input',function(){palSel=0;palRender(palInput.value)});
+  palInput.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){e.preventDefault();palSel=Math.min(palSel+1,palShown.length-1);palRender(palInput.value)}
+    else if(e.key==='ArrowUp'){e.preventDefault();palSel=Math.max(palSel-1,0);palRender(palInput.value)}
+    else if(e.key==='Enter'){e.preventDefault();palRun(palSel)}
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();openPalette();return}
+    var typing=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+    if(e.key==='/'&&!typing&&!pal.classList.contains('open')){e.preventDefault();openPalette()}
+  });
+}
+
+/* ---------- 11. YEAR ---------- */
+$('#year').textContent=new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
