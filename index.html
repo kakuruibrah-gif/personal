@@ -237,8 +237,10 @@ section{padding:clamp(64px,9vw,110px) 0;position:relative;overflow-x:clip}
 .proj:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .proj.hide{display:none}
 .proj .vis{height:150px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--card2),var(--chip));border-bottom:1px solid var(--line)}
+.proj .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88}
 .proj .vis .big{font-size:2rem;font-family:var(--font-mono);opacity:.9}
-.proj .vis .layer{position:absolute;inset:0;background:radial-gradient(400px 160px at 70% -20%,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
+.proj .vis:has(img) .big{display:none}
+.proj .vis .layer{position:absolute;inset:0;background:radial-gradient(400px 160px at 70% -20%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),linear-gradient(180deg,transparent 55%,rgba(7,11,22,.55))}
 .proj .badge{position:absolute;top:12px;right:12px;font-size:.66rem;font-family:var(--font-mono);padding:4px 9px;border-radius:999px;background:rgba(7,11,22,.72);border:1px solid var(--line);color:var(--accent);backdrop-filter:blur(6px)}
 .proj .body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
 .proj h3{font-family:var(--font-head);font-size:1.02rem;margin-bottom:8px}
@@ -283,12 +285,19 @@ section{padding:clamp(64px,9vw,110px) 0;position:relative;overflow-x:clip}
 
 /* ============ 10. BLOG ============ */
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-.post{padding:22px;display:flex;flex-direction:column;gap:10px}
-.post .cat{font-size:.68rem;font-family:var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+.post{padding:0;display:flex;flex-direction:column;overflow:hidden;cursor:pointer}
+.post .cover{height:120px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card2),var(--chip))}
+.post .cover img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.post .cover .cat{position:absolute;top:10px;left:10px;background:rgba(7,11,22,.72);border:1px solid var(--line);backdrop-filter:blur(6px);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:.64rem}
+.post .p-body{padding:18px 20px 0;display:flex;flex-direction:column;gap:10px;flex:1}
 .post h3{font-family:var(--font-head);font-size:1.02rem;line-height:1.35}
 .post p{color:var(--muted);font-size:.85rem;flex:1}
 .post .meta{display:flex;gap:14px;font-size:.74rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
 .post .meta span{display:inline-flex;gap:6px;align-items:center}
+.post .read-cta{margin:0 20px 20px}
+.post.no-cover .cover{display:none}
+.post.no-cover .p-body{padding:22px 22px 0}
+.post.no-cover .read-cta{margin:0 22px 22px}
 
 /* ============ 11. FAQ ============ */
 .faq-list{max-width:760px;margin-inline:auto}
@@ -437,8 +446,11 @@ textarea{resize:vertical;min-height:120px}
 .vid-card{text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s}
 .vid-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .vid-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.vid-media{aspect-ratio:16/9;background:var(--card2);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.vid-media{aspect-ratio:16/9;background:var(--card2);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
 .vid-media video,.vid-media img{width:100%;height:100%;object-fit:cover;display:block}
+.vid-play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.vid-play svg{width:52px;height:52px;filter:drop-shadow(0 4px 16px rgba(0,0,0,.5));transition:transform .3s}
+.vid-card:hover .vid-play svg{transform:scale(1.12)}
 .vid-ph{font-size:3rem;opacity:.75}
 .vid-body{padding:16px 18px 18px}
 .vtag{font-family:var(--font-mono);font-size:.68rem;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;display:inline-block}
@@ -878,7 +890,7 @@ textarea{resize:vertical;min-height:120px}
     </div>
     <div class="projects-grid" id="projects-grid">
       <button class="proj reveal" data-cat="dev" data-project="0" aria-label="Open project details: Vigil API Gateway">
-        <div class="vis"><span class="big mono">{ }</span><span class="layer"></span><span class="badge">API Platform</span></div>
+        <div class="vis"><img src="images/project-vigil.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="big mono">{ }</span><span class="layer"></span><span class="badge">API Platform</span></div>
         <div class="body">
           <h3>Vigil — API Gateway &amp; Security Middleware</h3>
           <p>Rate limiting, JWT validation, request signing and anomaly alerting for 40+ microservices — one gateway, zero trust by default.</p>
@@ -887,7 +899,7 @@ textarea{resize:vertical;min-height:120px}
         </div>
       </button>
       <button class="proj reveal" data-cat="sec" data-project="1" aria-label="Open project details: Sentinel SIEM dashboard">
-        <div class="vis"><span class="big mono">▤▤</span><span class="layer"></span><span class="badge">Blue Team</span></div>
+        <div class="vis"><img src="images/project-sentinel.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="big mono">▤▤</span><span class="layer"></span><span class="badge">Blue Team</span></div>
         <div class="body">
           <h3>Sentinel — SOC Monitoring Dashboard</h3>
           <p>Real-time log pipeline with correlation rules, alert triage board and incident timelines. Cut mean triage time from 40 to 9 minutes.</p>
@@ -896,7 +908,7 @@ textarea{resize:vertical;min-height:120px}
         </div>
       </button>
       <button class="proj reveal" data-cat="dev" data-project="2" aria-label="Open project details: LeadFlow CRM">
-        <div class="vis"><span class="big mono">⌗</span><span class="layer"></span><span class="badge">SaaS</span></div>
+        <div class="vis"><img src="images/project-leadflow.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="big mono">⌗</span><span class="layer"></span><span class="badge">SaaS</span></div>
         <div class="body">
           <h3>LeadFlow — Sales Pipeline SaaS</h3>
           <p>Multi-tenant CRM with role-based access, audit trails and Stripe billing. 1,200+ active users, 99.95% uptime since launch.</p>
@@ -905,7 +917,7 @@ textarea{resize:vertical;min-height:120px}
         </div>
       </button>
       <button class="proj reveal" data-cat="sec" data-project="3" aria-label="Open project details: VulnScan pipeline">
-        <div class="vis"><span class="big mono">! ⌁</span><span class="layer"></span><span class="badge">DevSecOps</span></div>
+        <div class="vis"><img src="images/project-vulnscan.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="big mono">! ⌁</span><span class="layer"></span><span class="badge">DevSecOps</span></div>
         <div class="body">
           <h3>VulnScan CI — Pipeline Security Gate</h3>
           <p>SAST + SCA + secrets detection as a CI stage that developers don't mute: 20-minute full scan, ~2% false-positive rate after tuning.</p>
@@ -914,7 +926,7 @@ textarea{resize:vertical;min-height:120px}
         </div>
       </button>
       <button class="proj reveal" data-cat="oss" data-project="4" aria-label="Open project details: Phish Guard browser extension">
-        <div class="vis"><span class="big mono">⌁ ⌗</span><span class="layer"></span><span class="badge">Open Source</span></div>
+        <div class="vis"><img src="images/project-phishguard.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="big mono">⌁ ⌗</span><span class="layer"></span><span class="badge">Open Source</span></div>
         <div class="body">
           <h3>PhishGuard — Browser Phishing Filter</h3>
           <p>Open-source extension scoring links on 14 heuristics: homoglyphs, cert age, typosquat distance. 4,000+ weekly users, MIT licensed.</p>
@@ -923,7 +935,7 @@ textarea{resize:vertical;min-height:120px}
         </div>
       </button>
       <button class="proj reveal" data-cat="oss" data-project="5" aria-label="Open project details: Crypto Lab">
-        <div class="vis"><span class="big mono">⌘</span><span class="layer"></span><span class="badge">Open Source</span></div>
+        <div class="vis"><img src="images/project-cryptolab.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="big mono">⌘</span><span class="layer"></span><span class="badge">Open Source</span></div>
         <div class="body">
           <h3>CryptoLab — Cryptography Teaching Toolkit</h3>
           <p>Interactive playground for classical &amp; modern crypto: frequency analysis, RSA toy keys, hash collisions. Used in 3 university workshops.</p>
@@ -942,7 +954,7 @@ textarea{resize:vertical;min-height:120px}
       <p class="sec-sub">Short walkthroughs, demos and talk excerpts — the fastest way to see how I build, break and explain things. Click a card to watch.</p>
     </div>
     <div class="vid-grid" id="vid-grid"></div>
-    <p class="gal-note">Add your sample videos: drop MP4 files into a <span class="mono">videos/</span> folder next to <span class="mono">index.html</span> using the file names shown on each card (keep each under ~25&nbsp;MB — GitHub's per-file limit), or click <span class="mono">Upload</span> on a card to preview yours locally first. Videos already on YouTube? Put the video ID in the <span class="mono">embed</span> field of the <span class="mono">VIDEOS</span> list and the card streams it instead.</p>
+    <p class="gal-note">All videos are configured in one place: the <span class="mono">VIDEOS</span> list in the site's script. Each entry points at a file you ship with the site (<span class="mono">videos/demo-reel.mp4</span> …, keep each under ~25&nbsp;MB) or a YouTube ID in the <span class="mono">embed</span> field, which streams instead. Edit the list, save, re-upload — done.</p>
   </div>
 </section>
 
@@ -994,23 +1006,29 @@ textarea{resize:vertical;min-height:120px}
     </div>
     <div class="blog-grid">
       <article class="card post reveal" role="button" tabindex="0" aria-label="Request the full post: The ten-minute threat model your team will actually do">
-        <span class="cat">AppSec</span>
+        <div class="cover"><img src="images/blog-threatmodel.jpg" alt="" loading="lazy" onerror="this.closest('.post').classList.add('no-cover');this.parentElement.remove()"><span class="cat">AppSec</span></div>
+        <div class="p-body">
         <h3>The ten-minute threat model your team will actually do</h3>
         <p>Most teams skip threat modeling because it sounds like a workshop week. Here's the four-question version I run before every major feature — and what it caught in production-adjacent code.</p>
+        </div>
         <div class="meta"><span>8 min read</span><span>Nov 2026</span></div>
         <div class="read-cta">Request the full post →</div>
       </article>
       <article class="card post reveal" role="button" tabindex="0" aria-label="Request the full post: Your logs have the answer — a triage checklist">
-        <span class="cat">Blue Team</span>
+        <div class="cover"><img src="images/blog-logtriage.jpg" alt="" loading="lazy" onerror="this.closest('.post').classList.add('no-cover');this.parentElement.remove()"><span class="cat">Blue Team</span></div>
+        <div class="p-body">
         <h3>Your logs have the answer: a triage checklist</h3>
         <p>The first 30 minutes of an incident decide the next 30 days. A field-tested order of operations for log triage — what to pull first, what it tells you, and the three mistakes I still see every time.</p>
+        </div>
         <div class="meta"><span>12 min read</span><span>Sep 2026</span></div>
         <div class="read-cta">Request the full post →</div>
       </article>
       <article class="card post reveal" role="button" tabindex="0" aria-label="Request the full post: CI gates developers won't hate (or mute)">
-        <span class="cat">DevSecOps</span>
+        <div class="cover"><img src="images/blog-cigates.jpg" alt="" loading="lazy" onerror="this.closest('.post').classList.add('no-cover');this.parentElement.remove()"><span class="cat">DevSecOps</span></div>
+        <div class="p-body">
         <h3>CI gates developers won't hate (or mute)</h3>
         <p>A security gate everyone bypasses is worse than none at all. Tuning rules, PR-friendly reporting and the false-positive budget that kept our pipeline signal trusted by both sides.</p>
+        </div>
         <div class="meta"><span>9 min read</span><span>Jul 2026</span></div>
         <div class="read-cta">Request the full post →</div>
       </article>
@@ -1118,7 +1136,7 @@ textarea{resize:vertical;min-height:120px}
           </div>
           <div class="fgroup">
             <label for="f-email">Email *</label>
-            <input id="f-email" name="email" type="email" placeholder="ibrahk@gmail.com" required>
+            <input id="f-email" name="email" type="email" placeholder="ada@company.com" required>
             <span class="err">That email doesn't look valid.</span>
           </div>
         </div>
@@ -1173,11 +1191,9 @@ textarea{resize:vertical;min-height:120px}
         <li><a href="#contact">Contact</a></li>
       </ul></div>
       <div><h4>Elsewhere</h4><ul>
-        <li><a href="https://github.com/kakuruibrah-gif" data-cfg="github">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/feed" data-cfg="linkedin">LinkedIn</a></li>
-        <li><a href="https://x.com/home" data-cfg="x">X / Twitter</a></li>
-        <li><a href="https://web.whatsapp.com/" data-cfg="whatsapp">WhatsApp</a></li>
-        <li><a href="kakuruibrah@gmail.com" data-cfg="email">Email</a></li>
+        <li><a href="#" data-cfg="github">GitHub</a></li><li><a href="#" data-cfg="linkedin">LinkedIn</a></li>
+        <li><a href="#" data-cfg="x">X / Twitter</a></li><li><a href="#" data-cfg="whatsapp">WhatsApp</a></li>
+        <li><a href="#" data-cfg="email">Email</a></li>
       </ul></div>
     </div>
     <div class="f-bottom">
@@ -1187,7 +1203,7 @@ textarea{resize:vertical;min-height:120px}
   </div>
 </footer>
 
-<a class="wa-fab" id="wa-fab" href="https://web.whatsapp.com/" aria-label="Chat with me on WhatsApp">
+<a class="wa-fab" id="wa-fab" href="#" aria-label="Chat with me on WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15.03L2.24 21.9l4.98-1.28A9.9 9.9 0 1 0 12.04 2zm5.8 14.03c-.25.7-1.44 1.33-2 1.42-.51.08-1.16.11-1.88-.12-.43-.14-.99-.33-1.7-.63-3-1.29-4.95-4.29-5.1-4.49-.15-.2-1.22-1.63-1.22-3.1 0-1.48.77-2.2 1.04-2.5.28-.3.6-.37.8-.37h.57c.18.01.43-.07.67.51.25.6.84 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.23.57.35.08.12.08.72-.17 1.42z"/></svg>
 </a>
 
@@ -1271,10 +1287,10 @@ var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelect
 var CONFIG={
   email:'kakuruibrah@gmail.com',        // e.g. 'ibrah@example.com'
   whatsapp:'256768953252',     // e.g. '254712345678'
-  linkedin:'https://www.linkedin.com/feed',     // e.g. 'ibrah-k'
+  linkedin:'linkedin.com/in/ibrah-kakuru-098089399',     // e.g. 'ibrah-k'
   github:'kakuruibrah-gif',       // e.g. 'ibrahk'
-  x:'https://x.com/home',            // e.g. 'ibrahk' (optional)
-  tz:+3             // your UTC offset (number) or '' to hide
+  x:'@IbrahK092',            // e.g. 'ibrahk' (optional)
+  tz:3             // your UTC offset (number) or '' to hide
 };
 
 /* ---------- 1. THEME (persisted, auto-detects system preference) ---------- */
@@ -1642,8 +1658,8 @@ $$('.post').forEach(function(card){
    cats: family | adventure | fun */
 var PH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
 var PHOTOS=[
-  {src:'\main.jpeg',cat:'family',title:'The whole crew, reunited',note:'First dinner in three years with everyone at one table. My mother still asked why I look tired.'},
-  {src:'https://unsplash.com/',cat:'family',title:'Birthday protocol',note:'My niece appointed me Official Cake Guardian. The title came with zero cake-related authority.'},
+  {src:'photos/family-dinner.jpg',cat:'family',title:'The whole crew, reunited',note:'First dinner in three years with everyone at one table. My mother still asked why I look tired.'},
+  {src:'photos/birthday-cake.jpg',cat:'family',title:'Birthday protocol',note:'My niece appointed me Official Cake Guardian. The title came with zero cake-related authority.'},
   {src:'photos/coffee-brewing.jpg',cat:'family',title:'Family coffee debate',note:'We take pour-over versus moka pot very seriously in this household. Tempers were high. Beans were excellent.'},
   {src:'photos/sunrise-summit.jpg',cat:'adventure',title:'Sunrise at the summit',note:'Ten-kilometre trail run ending at this view. The alarm went off at 4:30 and I have never once regretted it.'},
   {src:'photos/hiking-trail.jpg',cat:'adventure',title:'Hill-country hiking week',note:'Three days, two maps, one wrong turn that found the best lookout of the trip.'},
@@ -1728,78 +1744,61 @@ if(funGrid){
   });
 }
 
-/* ---------- 12.5 VIDEO SHOWCASE + LOCAL UPLOAD PREVIEW ---------- */
+/* ---------- 12.5 VIDEO SHOWCASE — cards built from the VIDEOS list ---------- */
 /* Add your sample videos: drop MP4 files into a videos/ folder next to index.html
    using the file names below, or paste a YouTube video ID into embed to stream it. */
 var VIDEOS=[
- {file:'videos/demo-reel.mp4',embed:'',tag:'Showreel',title:'Demo reel — 60 seconds of building & breaking',desc:'A fast cut across dashboards, pipelines, pentest tooling and the hardened fixes that followed.'},
- {file:'videos/project-walkthrough.mp4',embed:'',tag:'Deep dive',title:'Vigil walkthrough — designing a secure API gateway',desc:'How the auth, rate-limiting and anomaly layers fit together, and why each decision was made.'},
- {file:'videos/security-talk.mp4',embed:'',tag:'Speaking',title:'"Think like an attacker" — talk excerpt',desc:'A ten-minute conference excerpt on reading code the way an adversary does.'}
+ {file:'\Downloads\videoplayback (19).mp4',embed:'',poster:'images/video-reel.jpg',tag:'Showreel',title:'Demo reel — 60 seconds of building & breaking',desc:'A fast cut across dashboards, pipelines, pentest tooling and the hardened fixes that followed.'},
+ {file:'videos/project-walkthrough.mp4',embed:'',poster:'images/video-walkthrough.jpg',tag:'Deep dive',title:'Vigil walkthrough — designing a secure API gateway',desc:'How the auth, rate-limiting and anomaly layers fit together, and why each decision was made.'},
+ {file:'videos/security-talk.mp4',embed:'',poster:'images/video-talk.jpg',tag:'Speaking',title:'"Think like an attacker" — talk excerpt',desc:'A ten-minute conference excerpt on reading code the way an adversary does.'}
 ];
 var vidGrid=$('#vid-grid');
 var vm=$('#video-modal');
-var vidLastUrl=null;
 function closeVideoModal(){
   vm.classList.remove('open');
   document.body.style.overflow='';
   $('#vm-media').innerHTML='';
   $('#vm-hint').textContent='';
-  if(vidLastUrl){URL.revokeObjectURL(vidLastUrl);vidLastUrl=null}
 }
-function openVideoModal(i,localUrl){
+function openVideoModal(i){
   var v=VIDEOS[i];if(!v)return;
   $('#vm-title').textContent=v.title;
   var media=$('#vm-media');
-  if(localUrl){
-    media.innerHTML='<video src="'+localUrl+'" controls autoplay playsinline></video>';
-    $('#vm-hint').textContent='Previewing your file locally. To keep it on the site: create a videos/ folder next to index.html and save it as '+v.file+' — the same folder ships when you upload to GitHub, Netlify or any host.';
-  }else if(v.embed){
+  if(v.embed){
     media.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.embed+'" title="'+v.title+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    $('#vm-hint').textContent='Streaming from YouTube — swap or remove the embed ID in the VIDEOS list anytime.';
+    $('#vm-hint').textContent='';
   }else{
-    media.innerHTML='<video src="'+v.file+'" controls playsinline preload="metadata"></video>';
+    media.innerHTML='<video src="'+v.file+'" poster="'+(v.poster||'')+'" controls playsinline preload="metadata"></video>';
+    $('video',media).addEventListener('error',function(){
+      $('#vm-hint').textContent='Video file not found yet: create a videos/ folder next to index.html and save it as '+v.file+' — or set a YouTube ID in the embed field of the VIDEOS list.';
+    });
     $('#vm-hint').textContent='';
   }
-  if(localUrl)vidLastUrl=localUrl;
   vm.classList.add('open');
   document.body.style.overflow='hidden';
 }
 if(vidGrid){
-  var vidInput=document.createElement('input');
-  vidInput.type='file';vidInput.accept='video/*';vidInput.style.display='none';
-  document.body.appendChild(vidInput);
-  var vidPickFor=0;
+  /* Cards render straight from the VIDEOS list: YouTube thumbnail, or the
+     poster image, or a numbered monogram fallback. Play badge on all. */
+  var PLAY_SVG='<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(7,11,22,.72)" stroke="rgba(34,211,238,.9)" stroke-width="2"/><path d="M26 20l18 12-18 12z" fill="#22d3ee"/></svg>';
   VIDEOS.forEach(function(v,i){
     var card=document.createElement('div');
     card.className='vid-card';
     card.setAttribute('role','button');card.setAttribute('tabindex','0');
-    card.setAttribute('aria-label',v.title);
+    card.setAttribute('aria-label','Play video: '+v.title);
     var mediaInner;
     if(v.embed){mediaInner='<img src="https://i.ytimg.com/vi/'+v.embed+'/hqdefault.jpg" alt="" loading="lazy">'}
-    else{mediaInner='<video src="'+v.file+'" preload="metadata" muted playsinline></video>'}
-    card.innerHTML='<div class="vid-media">'+mediaInner+'</div>'+
+    else if(v.poster){mediaInner='<img src="'+v.poster+'" alt="" loading="lazy">'}
+    else{mediaInner='<span class="vid-ph mono">'+String(i+1).padStart(2,'0')+'</span>'}
+    card.innerHTML='<div class="vid-media">'+mediaInner+'<span class="vid-play">'+PLAY_SVG+'</span></div>'+
       '<div class="vid-body"><span class="vtag">'+v.tag+'</span><h3>'+v.title+'</h3><p>'+v.desc+'</p>'+
-      '<div class="vid-file"><span class="chip mono">'+v.file+'</span><span class="act mono">…</span></div></div>';
+      '<div class="vid-file"><span class="chip mono">'+(v.embed?'youtube.com/watch?v='+v.embed:v.file)+'</span><span class="act mono">'+(v.embed?'Watch':'Play')+'</span></div></div>';
     vidGrid.appendChild(card);
-    var act=$('.act',card),mediaEl=$('.vid-media',card);
-    var state=v.embed?'ready':'pending';
-    if(v.embed){act.textContent='Watch'}
-    else{
-      var vid=$('video',mediaEl);
-      vid.addEventListener('loadedmetadata',function(){state='ready';act.textContent='Play'});
-      vid.addEventListener('error',function(){state='empty';mediaEl.innerHTML='<span class="vid-ph mono">'+String(i+1).padStart(2,'0')+'</span>';act.textContent='Upload ↑'});
-    }
-    function activate(){
-      if(state==='empty'){vidPickFor=i;vidInput.click();return}
-      openVideoModal(i,null);
-    }
+    var mediaEl=$('.vid-media',card);
+    mediaEl.addEventListener('error',function(e){if(e.target.tagName==='IMG'){e.target.outerHTML='<span class="vid-ph mono">'+String(i+1).padStart(2,'0')+'</span>'}},true);
+    function activate(){openVideoModal(i)}
     card.addEventListener('click',activate);
     card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
-  });
-  vidInput.addEventListener('change',function(){
-    if(!vidInput.files||!vidInput.files[0])return;
-    openVideoModal(vidPickFor,URL.createObjectURL(vidInput.files[0]));
-    vidInput.value='';
   });
 }
 
